@@ -101,21 +101,23 @@ Throughout the paper, we use three examples to illustrate the practical conseque
 {{< include terms_table.qmd >}}
 
 # Reasons for normalising variables {#sec-norm}
-
+<!-- I am not sure this section is totally necessary, it could probably be shortened drastically, and moved to the intro. Couple of minor corrections / complements below, anyway.   -->
 Normalisation of ecosystem condition indicators serves at least three purposes.
 Firstly, it gives a normative interpretation of a variable, defining a good and a bad state (and possibly one or more indermediate states), and simultaneously a directionality to determine whether something is getting better or worse over time [@czucz_selection_2021].
 Although some variables may have normative properties (due to decisions about how they are chosen, defined, aggregated or presented [@allain2018]), the **normalisation** of variables into indicators makes them explicitly normative by introducing a clear directional interpretation, where increasing values always refer to an increase in condition in the direction of a **reference condition**.
 The mathematical part of this normalisation contains several steps (@fig-term).
 Two or more **reference levels** are needed to convert variables into indicators.
+<!-- Add reference here to SEEA EA §5.66 and SELINA D3.3. -->
 
 Secondly, normalisation sets a limit to how much a high variable value in one place can **compensate** for a low value somewhere else, and vice versa [@pedersen2016].
 This is because **truncation** effectively means that when spatially aggregating an indicator, one is always aggregating the negative deviations from the upper reference level X~100~, and ignoring any positive deviations which would otherwise compensate for the negative ones (see **Example 2**).
 **Transformation** with asymptotes have the same effect as truncation, e.g. sigmoid transformations.
 It is important to note that this is by design, i.e. that X~100~ is set (or should be set) so that values above this limit (assuming X~100~ \> X~0~) do not represent any further increase in ecosystem condition (for an exception, see **Example 3**).
+<!-- ...and the same is true for X~0~ and "negative directionality" variables (like pollutants) -->
 Therefore, aggregation of truncated indicators summarises the estimated ecosystem condition over an area, and not the variable itself.
 The flip-side of this is that spatially aggregating the original variable values does not directly summarise information about ecosystem condition for that area.
 
-Thirdly, we normalise in order to standardise the indicator on the same unitless scale, thus improving their comparability and making is possible to perform thematic (i.e. vertical) aggregation and create indices [@jakobsson2021; @pollesch_normalization_2016; @oecd_2008; @unitednations2024 §5.81; @langhans_how_2013].
+Thirdly, we normalise in order to standardise the indicator on the same unitless scale, thus improving their comparability and making it possible to perform thematic (i.e. vertical) aggregation and create indices [@jakobsson2021; @pollesch_normalization_2016; @oecd_2008; @unitednations2024 §5.81; @langhans_how_2013].
 This is commonly referred to as *the* reason for normalising variables, not least because it is perhaps the least confusing one for many; nonetheless, as we have shown, it is not the only reason.
 
 ```{r fig-term}
