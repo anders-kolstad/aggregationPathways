@@ -91,7 +91,7 @@ Both spatial aggregation and a subsequent scale transformation (which is called 
 From 2026, EU and EEA countries will be required to report ecosystem condition accounts to Eurostat and the European Commission [@legalReporting], spatially aggregated to the national level.
 This requirement underscores the need for a robust methodological framework for spatially aggregating ecosystem condition data.
 
-This paper is aimed primarily at indicator developers, offering recommendations on how to select an appropriate aggregation pathway for variables and indicators and how to report these choices transparently.
+This paper is aimed primarily at indicator developers, raising awareness of the importance of aggregation choices and offering recommendations on how to select an appropriate aggregation pathway for variables and indicators and how to report these choices transparently.
 Subjective decisions made during indicator development shape how indicators are interpreted [@allain2018] and, ultimately, the conclusions drawn from ECAs.
 Yet indicator design and estimation are often left entirely to developers, with little involvement from end users such as local and regional land managers and policy makers.
 Indicator developers must therefore recognise how their methodological choices shape the information and narratives presented to decision makers.
