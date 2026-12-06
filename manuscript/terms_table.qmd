@@ -122,7 +122,7 @@ X = "Reference condition (RC)",
     X = "Spatial compensation",
     Y = "In this context, spatial compensation refers specifically to the ability of variable values above X~100~ in some areas, to compensate for values below X~100~ elsewhere (assuming here that X~0~ < X~100~). Whether or not to allow spatial compensation in spatial aggregation has a large impact on the absolute value and interpretation of indicator values."
   ) |>
-  rename("Term or concept" = X, "Definition and deliberation" = Y)
+  rename("Term or concept" = X, "Definition and explanation" = Y)
 
 
 
