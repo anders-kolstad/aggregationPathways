@@ -79,6 +79,11 @@ terms <- tibble(
 X = "Reference condition (RC)",
     Y = "Reference condition is the state or condition of the ecosystem that we want to compare the current state against. It can be a purely theoretical construct or a real historical state. It does not need to be defined with any real data."
   ) |>
+# The X_100, X_0, and other X_n notations need proper introduction -- this is *not* common knowledge (only SELINA folks will understand). 
+#   You can cite our SELINA D3.3 report (it's properly published on Zenodo): https://zenodo.org/records/18419129, https://doi.org/10.5281/zenodo.18419129
+#   Please also consider updating this entry based on the D3.3 glossary (Annex 1) -- and maybe check other terms too.
+#   As the X_n notation is quite central to this ms, it might also be good to describe it briefly -- you can also find inspiration 
+#   to this in the report (e.g. by borrowing the glossary entry for "Reference level role").
   add_row(
     X = "Reference levels (RL)",
     Y = "Reference levels (also called reference values) are variable values that act as anchoring points to specific values on the indicator scale, and are used to convert variables into indicators. There can be two or more RLs per indicator, and they are distinguished with a special notation, _viz._ X~n~, where _n_ is the corresponding indicator value times 100. For example, X~0~ and X~100~ refer to variable values coded as 0 or 1 on the indicator scale, respectively (sometimes called the lower and upper RLs). The X~60~ sometimes hold a special meaning: In the WFD and in some applications of SEEA EA [e.g. @metode2026], the value 0.6 on the indicator scale represents the boundary, or threshold, between good and reduced condition [@jakobsson_setting_2020]. Defining X~60~, or any RL other than X~0~ and X~100~, is one way to quantitatively describe a non-linear relationship between the variable and ecosystem condition (referred to as _transformation_)."
