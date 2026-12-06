@@ -13,6 +13,13 @@ library(ftExtra)
 terms <- tibble(
   X = as.character(NULL),
   Y = as.character(NULL)
+  # NOTE: Anders, I suggest removing a few terms from this glossary (and also the corresponding broad topics from the manuscript). 
+  # These terms/topics are "off-topic" WRT our main message (importance of the order of aggregation / rescaling steps, i.e. the "pathways"). 
+  # Our current treatment of these topics is (1) we mention that they are somehow related to the topic of our paper, and then 
+  # (2) we provide only a very basic, introductory level explanation for them, in a weak "101 intro textbook" manner, only scratching the surface (and in some cases burdened by our own errors and biases).
+  # My suggestion is that: keep (1) but restrict ourselves to just mentioning the "link", and drop (2), i.e. we defer all further explanation about what DB & MB approaches are, what MAUP is, etc to the existing literature.
+  # For most of these topics there is a lot of literature out there, and many of our readers will be very familiar with them anyway. With our superficial (and imbalanced) intro level explanbations we would just cause ourselves trouble. 
+  # (As for (spatial) "compensation": this is very clearly understandable as a normal dictionary word, there is no need to "termify" it in this glossary -- this would again cause more problem then good because of potential clashes with "ecological compensation", which is an established term with a completely different meaning.) 
 ) |>
   add_row(
     X = "Aggregation displacement",
@@ -21,14 +28,6 @@ terms <- tibble(
   add_row(
     X = "Discretisation",
     Y = "Discretisation means to divide the indicator scale into discrete bins (i.e. ordinal categories, often called *status classes*), based on concrete numerical cutoff thresholds (often called *reference levels*). See also Figure 1."
-  ) |>
-  add_row(
-    X = "Design-based estimation",
-    Y = "There are two fundamentally different ways of doing and thinking about spatial and statistical prediction. **Design-based** approaches rely on classical sampling theory and use what is known about the sampling design to make spatial inferences. The most common uses of this method include simple look-up tables, using a Horvitz-Thomson estimator, or by treating all samples as independent and simply taking a central tendency measure. Model-assisted estimation using statistical models is also possible. Design-based approaches produce things like the sample mean and sample variance and assume that the sampled values are correct (fixed), and uncertainty arises due to where we chose to sample (the locations are random). **Model-based** prediction uses geostatistical models such as kriging and produces estimates such as the model mean or model variance. In this framework, the locations are considered fixed and the uncertainty arises from the statistical model. Readers are referred to @brus2021 for more details."
-  ) |>
-  add_row(
-    X = "Ecological fallacy",
-    Y = "The ecological fallacy [@robinson2009] is the error of assuming that relationships or patterns observed for groups (at the aggregate level) must also hold true for the individuals within those groups. In EA, aggregated data will mask differences within regions and may lead some people to interpret this as regions being more homogenous then they really are."
   ) |>
   add_row(
     X = "Ecosystem accounting area",
@@ -51,14 +50,6 @@ terms <- tibble(
     Y = "See _Indicator_."
   ) |>
   add_row(
-    X = "Model-based estimation",
-    Y = "See _Design-based estimation_."
-  ) |>
-  add_row(
-    X = "Modifiable Area Unit Problem (MAUP)",
-    Y = "MAUP describes the sensitivity of spatially aggregated information to the choice of spatial units used for data collection or aggregation [@openshaw1984; @wong2009]. These units can be arbitrary (*modifiable*), and different sizes and configuration of units can have large effects on the outcome of aggregation [@alexandridis_2010]."
-  ) |>
-  add_row(
     X = "Normalisation",
     Y = "This is the mathematical process of turning a condition variable into an indicator _sensu_ SEEA EA. Indicators are always on a unitless unit interval [0, 1]. Normalisation consists of three distinct steps: scaling, truncation, and transformation (Figure 1).
      **Scaling** a variable means to recode a variable to a unitless unbound scale based on two reference levels, a lower (X~0~) and an upper (X~100~), that define the variable values to be coded as zero and one on the indicator scale, respectively.
@@ -66,10 +57,6 @@ terms <- tibble(
     A **transformation**  remaps indicator values on the unit interval to new values on the same interval to introduce non-linearity in how variable values are represented by the indicator, and non-linearity in the relationship between the variable and ecosystem condition. This is commonly done by anchoring specific variable values to predefined class boundaries [_sensu_ @directiv2000] which we call reference levels [@czúcz; @jakobsson_setting_2020], but may also be done without explicit reference levels, for example by using a sigmoid or exponential transformation [e.g. @aud2026].
     Normalisation is frequently referred to as **rescaling** in the SEEA EA literature, but we avoid  this terms because of the need to provide better differentiation between the three steps of the normalisation process, where scaling is one of them. Also, in a parallel terminology, normalisation can be considered modeling, and spatial aggregation before and after normalisation can be referred to as pre or post processing, respectively [@vanbeurden1999]."
   ) |>
-  add_row(
-    X = "Post-stratification",
-    Y = "A statistical technique used to correct for a biased sample by forcing the sample to match the main population in some key characteristcis. In ECAs it is common to have data that lack a clear probability-based sampling design, and therefore end up with more samples from certain strata (e.g. some geographic region or ecosystem subtypes). Post-stratification seeks to remove this unevenness in the _post_-processing, e.g. by doing a step-wise spatial aggregation via the same strata."
-  )|>
   add_row(
 X = "Reference condition (RC)",
     Y = "Reference condition is the state or condition of the ecosystem that we want to compare the current state against. It can be a purely theoretical construct or a real historical state. It does not need to be defined with any real data."
@@ -89,10 +76,6 @@ X = "Reference condition (RC)",
   add_row(
     X = "Spatial aggregation",
     Y = "Spatial (sometimes called horizontal) aggregation is the process of summarising data from different sub-areas and taking this new value as the value for all constituent sub-areas. It means going from fine-resolution data to less fine or coarse-resolution data. In related fields of study this operation may be described as _increasing the support_ or _reducing the grain_ [@bierkens2002]. Aggregation can be partial, resulting in two or more spatial areas with unique values, or total, if it results in just a single number summarising all the data. Different summary functions can be used, with the area-weighted arithmetic mean being the most common and the one proposed by @unitednations2024. A weighted mean (or any other aggregation function) can be combined with a Monte Carlo resampling to also propegete the unceratinties in the estimates (e.g. metode2026). The term _upscaling_ is sometimes used synonymously to our definition of spatial aggregation, but it also has a wider definition tied to the ambiguous use of the term _scale_ to mean either grain or extent. It's common to lump spatial aggregation together with _spatial prediction_, such as averaging point data and attributing this value to entire polygons [@gruijter1990], or spatial estimation methods (e.g. geostatistics) and subsequent spatial sampling [@brus1997]. However, for the detailed deliberation in this study it is important to note the distinction between these."
-  ) |>
-  add_row(
-    X = "Spatial prediction",
-    Y = "Spatial prediction refers to any estimation of the value of a variable at an unobserved location, and therefore include both inter- and extraolation. **Interpolation** means to _fill in the gaps_, or to increase the density of the data. **Extrapolation** means to expand the spatial extent of the data or beyond the current data range. There is often no clear boundary between these two operations when applied in ECA as an area may for example be within the geographical range of the current data, but outside the environmental range. Many different methods are employed for spatial predictions within ECAs, such as statistical models (e.g. regression models) or geostatistical models (e.g. kriging). These methods are more or less sophisticated ways to essentially _spread_ or learn from the available data to give values to areas where there is no data. This is distinct from the process and purpose of spatial aggregation, which seeks to simplify data."
   ) |>
     add_row(
     X = "Temporal aggregation",
@@ -117,10 +100,6 @@ X = "Reference condition (RC)",
   add_row(
     X = "Vertical aggregation",
     Y = "See _Thematic aggregation_."
-  ) |>
-  add_row(
-    X = "Spatial compensation",
-    Y = "In this context, spatial compensation refers specifically to the ability of variable values above X~100~ in some areas, to compensate for values below X~100~ elsewhere (assuming here that X~0~ < X~100~). Whether or not to allow spatial compensation in spatial aggregation has a large impact on the absolute value and interpretation of indicator values."
   ) |>
   rename("Term or concept" = X, "Definition and explanation" = Y)
 
