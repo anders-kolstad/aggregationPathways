@@ -71,34 +71,31 @@ library(ftExtra)
 
 # Introduction
 
-The world is facing a nature crisis of a magnitude that requires urgent political decision making and international coordination [@ipbes_global_2019].
-Ecosystem accounting has been fronted as a framework for providing a knowledge base for this [@bagstad_lessons_2021; @grondard_ecosystem_2021].
-Ecosystem accounts are environmental assessments aimed at communicating on the status and trends in the extent and condition of ecosystems at a scale and in a format that is relevant for decision makers [@edens2022; @comte2022].
-For ecosystem condition accounting (ECA) this often implies that **metrics** (terms in bold are explained in @tbl-terms) used to describe ecosystem condition at specific locations (smaller areas) that are then **aggregated spatially** to produce a single value for a larger area.
-This represents a type of knowledge synthesis, aimed at condensing the complexity of the real world into something that is relevant to decision makers and potentially actionable at a political level [@king2024].
-However, the way spatial aggregation is done affects how a metric should be interpreted, as well as the descriptive properties and normative claims one can make based on it [@allain2018].
-Without an understanding of the pitfalls during spatial aggregation of information, one risks introducing unintended and undetected systematic bias into the decision making process.
+The world is facing a nature crisis of a magnitude that demands urgent political action and international coordination [@ipbes_global_2019].
+Ecosystem accounting has been put forward as a framework for building the knowledge base needed to support these decisions [@bagstad_lessons_2021; @grondard_ecosystem_2021].
+Ecosystem accounts are environmental assessments designed to communicate the status and trends of ecosystem extent and condition at a scale and in a format relevant to decision makers [@edens2022; @comte2022].
+In ecosystem condition accounting (ECA), **metrics** (terms in bold are defined in @tbl-terms) that describe condition at specific locations are often **aggregated spatially** to produce a single value for a larger area.
+Such knowledge synthesis condenses real-world ecological complexity into information that is accessible and potentially actionable at a political level [@king2024].
+However, the method used for spatial aggregation shapes how a metric should be interpreted, as well as the descriptive properties and normative claims it can support [@allain2018].
+Without a clear understanding of the pitfalls of spatial aggregation, accounts risk introducing unintended and undetected systematic bias into decision making.
 
-Much has been written about **vertical aggregation**, i.e. of indicators into composite **indices** [e.g. @langhans2014; @oecd_2008], as well as on the spatial aggregation of relatively unmodified or raw **variables** [e.g. @allain2018].
-However, there is a lack of explicit deliberation on the special case of spatially aggregating highly modified **indicators** used for ecosystem condition accounting [but see @vanbeurden1999].
-This paper therefore focuses on explaining and providing guidelines for the spatial aggregation of ecosystem indicators in the context of the System of Environmental Economic Accounting - Ecosystem Accounting (SEEA EA) [@unitednations2024] - the most used ecosystem accounting framework in the world [@comte2022].
-There is is a jungle of terms for the topics of indicators and aggregation, which are used inconsistently across scientific fields and different frameworks for ecosystem assessments, and there is a clear need for a standardised terminology, at least with the SEEA EA field of practice.
-This study goes some way towards this by including a list of terms and their definitions in @tbl-terms and by suggesting a new reporting terminology for the different steps in spatial aggregation, i.e. the **aggregation pathway**.
+Much has been written about **vertical aggregation**—combining indicators into composite **indices** [e.g. @langhans2014; @oecd_2008]—and about the spatial aggregation of relatively unmodified or raw **variables** [e.g. @allain2018].
+By contrast, the special case of spatially aggregating normalised, highly processed **indicators** in ecosystem condition accounting has received little explicit attention [but see @vanbeurden1999].
+This paper addresses that gap by explaining and providing guidelines for the spatial aggregation of ecosystem indicators within the System of Environmental-Economic Accounting — Ecosystem Accounting (SEEA EA) [@unitednations2024], the most widely used ecosystem accounting framework globally [@comte2022].
+Because terminology surrounding indicators and aggregation is used inconsistently across scientific disciplines and ecosystem assessment frameworks, there is a clear need for standardisation, at least within the SEEA EA community of practice.
+We contribute to this effort by defining key terms in @tbl-terms and proposing a reporting terminology for the sequence of steps involved in spatial aggregation—the **aggregation pathway**.
 
-SEEA EA includes principles for compiling accounts for ecosystem extent, ecosystem condition, and ecosystem services [@unitednations2024; -@unitednations2022].
-We will focus on the SEEA EA condition accounts in this paper, although spatial aggregation is also a relevant topic for the other parts of the account, and for other types of indicator-based ecosystem assessments.
-In 2026, EU and EEA countries will be required to report ecosystem condition accounts to Eurostat and the European Commission [@legalReporting], and these accounts will have to be spatially aggregated to national levels.
-This underlines the importance of having a robust methodological framework for the spatial aggregation of data and information.
+SEEA EA provides principles for compiling accounts of ecosystem extent, ecosystem condition, and ecosystem services [@unitednations2024; -@unitednations2022].
+Although spatial aggregation is relevant to all SEEA EA accounts and to other indicator-based ecosystem assessments, this paper focuses on SEEA EA ecosystem condition accounts.
+From 2026, EU and EEA countries will be required to report ecosystem condition accounts to Eurostat and the European Commission [@legalReporting], spatially aggregated to the national level.
+This requirement underscores the need for a robust methodological framework for spatially aggregating ecosystem condition data.
 
-This paper is aimed primarily at indicator developers, to provide them with recommendations for how to choose the best aggregation pathway for variables and indicators, and how to report these choices in an accessible and transparent way.
-Indicator developer subjectivity affects indicator interpretation [@allain2018] and thus ultimately the conclusion from ECAs.
-Still, the process of designing indicators and estimating indicator values is often left entirely to them, with little real involvement from indicator users, such as regional and local land managers and policy makers.
-It is therefore important to be aware of the role that indicator developers play in shaping the type of information and the narratives that are presented to decision makers.
-The paper is also aimed at those who either commission or work with communicating the results from ecosystem accounts, 
-for example statistical bureaus or environmental agencies,
-and we give concrete recommendations for these users, 
-espceially concerning how to think about an ecosystem account when there is a mix of both condition variables and conditio indicaytors.
-We use three examples to illustrate some of the effects arising from choosing different aggregation pathways.
+This paper is aimed primarily at indicator developers, offering recommendations on how to select an appropriate aggregation pathway for variables and indicators and how to report these choices transparently.
+Subjective decisions made during indicator development shape how indicators are interpreted [@allain2018] and, ultimately, the conclusions drawn from ECAs.
+Yet indicator design and estimation are often left entirely to developers, with little involvement from end users such as local and regional land managers and policy makers.
+Indicator developers must therefore recognise how their methodological choices shape the information and narratives presented to decision makers.
+The paper is also intended for those who commission or communicate ecosystem accounts, such as statistical bureaus and environmental agencies; for these users, we provide concrete recommendations on interpreting accounts that combine both condition variables and condition indicators.
+Throughout the paper, we use three examples to illustrate the practical consequences of choosing different aggregation pathways.
 
 {{< include terms_table.qmd >}}
 
