@@ -129,6 +129,14 @@ knitr::include_graphics("../img/terminologi.png")
 
 # The challenges and rationale for spatial aggregation in ecosystem condition accounting
 
+<!-- While you have quite a lot of good content here, I think this secton is still slightly meandering and it goes into too much detail 
+on some side-tracks, while there is also an important topic that is missing: 
+EAAs often come in a nested hierarchy (e.g. municipalities nested in fylkes, nested in countries, etc). A logical expectation towards 
+a spatial aggregation approach is that it should exhibit some sort of consistency (~transitivity) across the nested hierarchy, 
+meaning that aggregating data from lower-level units should yield results that are coherent with higher-level aggregates (i.e. 
+the aggregate of municipalities at a national level should be approximately the same as aggragating first at the fylke level 
+and then at the national level). -->
+
 Spatial aggregation of data refers to the conversion of fine-resolution data into coarser-resolution data and, depending on both the purpose and the nature of the metric, there can be several reasons for both performing and refraining from spatial aggregation.
 Readers are referred to @allain2018 for a more comprehensive review of different reasons for spatially aggregating variables.
 As we will illustrate below, there are several requirements in the SEEA EA that make spatial aggregation necessary.
@@ -156,7 +164,19 @@ This _smoothing out_ makes the data and its inherent information less suitable f
 
 <!-- ## Matching the scale of variables and reference levels -->
 
-Similar to variables, the reference levels used for normalising variables also have a spatial assignment, which can be different from that of the variable.
+Similar to variables, the [reference levels used for normalising variables also have a spatial assignment, which can be different from that of the variable.]{.mark}
+<!-- Important! In an ideal SEEA EA world this is not so: RLs only depend on the ET, the ET subtype (this is actually the main motivation 
+for distinguishing & mapping  subtypes ), and the HEAs (Homogeneous Ecosystem Areas, see Vallecillo et al. 22 -- if you need your RLs to vary 
+in space then you can also set up "zones" which have different RLs -- this is what the concept of HEAs was originally invented for). 
+I guess we have a few variables in the fagsystem / tistandsregnskap where you have practically set up a polygon or raster layer with RLs. 
+Nevertheless, I am pretty sure that most of these polygon/raster layers could also be described as *mosaics of subtypes / HEAs*, and I would 
+very strongly encourage you to do so, both here in this paper, and also in ecRxiv. I think we can gain little (and potentially lose a lot) if 
+we don't align with the previous EU initiative (and SEEA EA) here. 
+(See also SELINA D3.3 Section 6.2.4 about this topic. "Ecosystem subtype" (+then "ecosystem type" too) and 
+"Homogeneous ecosystem area" (HEA) could also be added to your glossary.) 
+As for the "wolf" case study here, I think that the fylkes (or the areas scored by the experts) can be presented as "HEAs". 
+In the case of "blueberry" I am less sure in what you did, but I am pretty sure that the experts either scored forest types (-> subtypes) 
+or some sort of regions (-> HEAs), or some combination of these two, so that story can also be explained in terms of subtypes and HEAs. -->
 For example, variable values may exist for unique 10 × 10 m grid cells, but the reference levels may be created with a different spatial scale in mind, for example municipalities, or they can be uniform across the entire **ecosystem accounting area** (e.g. a natural zero).
 The bilberry example (**Example 1**) shows that, to ensure variables and reference levels are at a commensurable spatial scale, sometimes variables need to be partly spatially aggregated before they can be normalised.
 
