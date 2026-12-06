@@ -196,19 +196,21 @@ This stresses the need to define ecosystem assets that are appropriate in size. 
 
 ::: callout-note
 **Example 1 -- Bilberry**\
-
+<!-- Minor: I would vote for renaming the exmaple to blueberry (sounds much more familiar, the word "bilberry" instantly side-tracks the readers to the irrelevant "WTF is bilberry?" question). And there is absolutely no need for "taxonomic pedantry" here. -->
 This example is to show what it means that the variable and the reference levels need to be at a commensurable spatial scale before doing the normalisition.\
 
-*Variable*: Ground cover of European blueberry or bilberry (*Vaccinum myrtillus*) recorded in permanent vegetation plots.\
+*Variable*: Ground cover of European blueberry (*Vaccinum myrtillus*, also known as bilberry) recorded in permanent vegetation plots.\
 
-*Reference levels*: X~100~ is defined for each ecosystem asset based on an expert elicitation.
+*Reference levels*: X~100~ is defined for each [ecosystem asset]{.mark} based on an expert elicitation.
+<!-- Hey, I think you are misusing the term "ecosystem asset" here. Ecosystem assets are the elementary spatial units in the SEEA EA "data model", defined as small, practically homogeneous patches. A single concrete forest patch is e.g. an ecosystem asset. In this context, it seems you are using it to refer to the spatial units of expert elicitation, which may have been "forest (sub)types" of maybe "HEAs", but definitely not ecosystem assets. -->
 Experts were informed by the distribution of the variable values both within and outside protected areas, and the regional distribution of major forest types.
 They also used their general knowledge about the effect of forestry and on the general vegetation structure of old-growth forests.
 X~0~ is a natural zero (bilberry completely absent).\
 
 {{< include table_bilberry.qmd >}}
 
-The bilberry indicator exemplifies different spatial resolutions for the variable and for the reference levels (@tbl-bilberry).
+The bilberry indicator exemplifies [different spatial resolutions for the variable and for the reference levels]{.mark} (@tbl-bilberry).
+<!-- Same issue as I explained above -->
 The variable is recorded at the scale of vegetation plots.
 The reference level however, is designed with a regional spatial scale in mind, especially because of how it encompasses the known variation in forest types in each ecosystem asset to estimate the mean bilberry coverage under the reference condition.
 Because the normalisation includes a truncation step, normalising the variable at the plot scale (pathway 1; @fig-agg1) does not allow overshooting values in plot 2 to compensate for lower values in plot 1 when spatially aggregating the indicator values.
