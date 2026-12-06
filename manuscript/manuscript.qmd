@@ -87,6 +87,7 @@ We contribute to this effort by defining key terms in @tbl-terms and proposing a
 
 SEEA EA provides principles for compiling accounts of ecosystem extent, ecosystem condition, and ecosystem services [@unitednations2024; -@unitednations2022].
 Although spatial aggregation is relevant to all SEEA EA accounts and to other indicator-based ecosystem assessments, this paper focuses on SEEA EA ecosystem condition accounts.
+Both spatial aggregation and a subsequent scale transformation (which is called "*rescaling*" in SEEA EA, and "**normalisation**" in our study) are key steps in the production of ecosystem condition indicators.
 From 2026, EU and EEA countries will be required to report ecosystem condition accounts to Eurostat and the European Commission [@legalReporting], spatially aggregated to the national level.
 This requirement underscores the need for a robust methodological framework for spatially aggregating ecosystem condition data.
 
