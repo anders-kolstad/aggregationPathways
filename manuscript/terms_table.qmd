@@ -19,8 +19,8 @@ terms <- tibble(
     Y = "Aggregation displacement refers to the systematic shift that may occur to the relative values of variables and their corresponding indicators when they are spatially aggregated. Jensen's inequality says that when we take the average of two variables, each of which has indicator values associated with them via some non-linear function (e.g. truncation or transformation), then the indicator values associated to the average variable value differs from the average of the indicator values associated to the original variables [@ruel_jensens_1999]. @rastetter1992 referred to this as aggregation error and used it to describe some of the dangers associated with upscaling in the sense of using precise fine-scale information to explain or predict large-scale phenomena. However, in ECAs, the difference between variables and indicators is an intentional one, and we therefore choose to refer to what is essentially the same mathematical phenomenon with the less derogatory term aggregation displacement."
   ) |>
   add_row(
-    X = "Categorisation",
-    Y = "Categorisation means to divide the indicator scale into discrete subsets (categories), either based on reference levels, or some other rule (e.g. equal range for each class). See Figure 1."
+    X = "Discretisation",
+    Y = "Discretisation means to divide the indicator scale into discrete bins (i.e. ordinal categories, often called *status classes*), based on concrete numerical cutoff thresholds (often called *reference levels*). See also Figure 1."
   ) |>
   add_row(
     X = "Design-based estimation",
