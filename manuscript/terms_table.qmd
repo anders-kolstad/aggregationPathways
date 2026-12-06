@@ -49,7 +49,25 @@ terms <- tibble(
     X = "Metrics",
     Y = "See _Indicator_."
   ) |>
-  add_row(
+  # "rescaling" vs. "normalistaion": I have several concerns here. I don't think "normalisation" is a good term here 
+  #   (it has a completely different meaning in the statistical litearture), and I don't think we have a good case for using 
+  #   anything else than "rescaling" (the proper SEEA EA term) for the overarching step. 
+  #   I think I can see why you landed on "normalisation" (the clash between "scaling" and rescaling), but I actually think 
+  #   that the term "scaling" is also suboptimal. So I asked from inspiration from an AI, you can see my prompt and the result here:
+  #   manuscript\rescaling_steps_terminology.md
+  #   I think that any of the AI suggestions can work, but I have a weak preference for #1 (relativisation-clamping-warping). 
+  # I have not made the replacements myself, Anders. Please have a good look, maybe ask the other co-authors, and then 
+  #   apply this change yourself. 
+  #   But I would like to ask you to take this terminology question seriously: if we settle for a set of terms now, 
+  #   it will be very difficult to change it later. 
+  #   And "normalisation" is IMHO clearly not the right word here, I am quite sure we would regret this choice later.   
+  # Side note: There are multiple ways of "decomposing" the rescaling operation (the single monotonic & strictly 0-1 bound  
+  #   (stepwise) linear rescaling transformation mandated by SEEA EA Ch5) into smaller steps. 
+  #   I am not sure, Anders, that this WFD-inspired(?) "relativisation-clamping-warping" series is the best approach possible, 
+  #   but it is certainly a working one with clear merits, and it will be familiar / intuitive for many potential users. 
+  #   So I am happy to explore in this manuscript how this "decomposition" can be turned into useful guidance. 
+  #   But we will have to keep a door open (at least mentally, among ourselves) that this decomposition might not intuitively work 
+  #   for all possible use cases in the future. 
     X = "Normalisation",
     Y = "This is the mathematical process of turning a condition variable into an indicator _sensu_ SEEA EA. Indicators are always on a unitless unit interval [0, 1]. Normalisation consists of three distinct steps: scaling, truncation, and transformation (Figure 1).
      **Scaling** a variable means to recode a variable to a unitless unbound scale based on two reference levels, a lower (X~0~) and an upper (X~100~), that define the variable values to be coded as zero and one on the indicator scale, respectively.
