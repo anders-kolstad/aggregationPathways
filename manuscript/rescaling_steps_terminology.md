@@ -1,10 +1,10 @@
-## Question
+## Question 1
 
 User: #attachment:terms_table.qmd 
 
 I am not satisfied with the terminology we set up here: I would be happy to keep the main term as "rescaling" ("normalisation" has a specific meaning in stats). But then I will need to find and suggest new names to the three "sub-steps" proposed by my colleague (and especially to "scaling", which is too close to "rescaling"). Do you have any good suggestions? (You can get inspiration from the math / stats literature, from WFD (where similar steps are described during the creation of EQRs and nEQRs...), from other communities, from common language... etc.) Thanks! 
 
-## Answer
+## Answer 1
 
 *(Gemini 4 Carbon)*
 
@@ -162,3 +162,200 @@ Depending on how much change your co-author is open to, here are four clean pack
    * *Pathway 1 shorthand:* `[rel. – trunc. – trans.] – sp. agg.`
 
 *(Small side catch while checking consistency: Step 5 is called **Discretisation** in `terms_table.qmd`, **Categorised** in `terminologi.PNG`, and **Categorisation** in the caption of Figure 1 in `manuscript.qmd`—worth harmonising at the same time!)*
+
+
+
+## Question 2
+
+User: #attachment:manuscript.qmd 
+
+Is there an existing/established "ontology" (or other metadata / data provenance /pipeline documentation "tool") out in the world, which already offers a "standardised solution" (controlled vocabulary, metdata format, etc) for documenting such "pathways"? 
+If yes, can you list these systems, and briefly discuss the trade-offs of (partly) building on them versus setting up our own small terminology & documentation system (under ecRxiv...)?
+Thanks! 
+
+
+## Answer 2
+*(Gemini 4 Carbon)*
+
+Copilot: I'll first inspect the selected section of `manuscript.qmd` and check any references to `ecRxiv` in the repository so I can tailor the comparison of existing provenance/metadata ontologies to your exact recommendation text.
+
+Read , lines 470 to 550
+Completed with input: {
+  "path": "C:\\Users\\balint.czucz\\Code\\aggregationPathways\\manuscript\\manuscript.qmd",
+  "view_range": [
+    470,
+    550
+  ]
+}
+
+Search for `ecrxiv|ontology|provenance|metadata|aries|FAIR`
+
+Read , lines 160 to 190
+Completed with input: {
+  "path": "C:\\Users\\balint.czucz\\Code\\aggregationPathways\\manuscript\\manuscript.qmd",
+  "view_range": [
+    160,
+    190
+  ]
+}
+
+Get file or directory contents
+Completed with input: {
+  "fields": [
+    "name",
+    "type",
+    "path"
+  ],
+  "owner": "NINAnor",
+  "path": "",
+  "repo": "ecRxiv"
+}
+
+Get file or directory contents
+Completed with input: {
+  "owner": "NINAnor",
+  "path": "README.md",
+  "repo": "ecRxiv"
+}
+
+Get file or directory contents
+Completed with input: {
+  "owner": "NINAnor",
+  "path": "author_guidelines.md",
+  "repo": "ecRxiv"
+}
+
+Get file or directory contents
+Completed with input: {
+  "fields": [
+    "name",
+    "type",
+    "path"
+  ],
+  "owner": "NINAnor",
+  "path": "indicators",
+  "ref": "refs/heads/main",
+  "repo": "ecRxiv"
+}
+
+Get file or directory contents
+Completed with input: {
+  "fields": [
+    "name",
+    "type",
+    "path"
+  ],
+  "owner": "NINAnor",
+  "path": "R",
+  "repo": "ecRxiv"
+}
+
+Get file or directory contents
+Completed with input: {
+  "fields": [
+    "name",
+    "type",
+    "path"
+  ],
+  "owner": "NINAnor",
+  "path": "indicators/NO_WOLF_001/R",
+  "ref": "refs/heads/main",
+  "repo": "ecRxiv"
+}
+
+Get file or directory contents
+Completed with input: {
+  "owner": "NINAnor",
+  "path": "R/template.qmd",
+  "repo": "ecRxiv"
+}
+
+### Short answer
+
+**Half yes, half no**—because documenting an aggregation pathway actually involves **two distinct layers**:
+
+1. **The *structural container* (how to represent a sequence/graph of processing steps, inputs, parameters, and scales):** **Yes—several mature international standards exist** (e.g., W3C PROV / ProvONE, ISO 19115 Lineage, RO-Crate/CWL, openEO process graphs, DDI-CDI).
+2. **The *controlled vocabulary of domain operations* (distinguishing SEEA EA reference-level relativisation, clamping/truncation, non-linear RL warping, spatial support change across BSU/HEA/EA/EAA, and thematic aggregation):** **No established ontology covers this.** Existing ontologies either stop at *what* is measured (e.g., I-ADOPT), are too coarse (GSBPM), or cover generic statistical/raster math without SEEA EA reference-level semantics (STATO, openEO).
+
+That distinction is actually great news for `manuscript.qmd`: defining the **domain operations** is a genuine gap your paper fills, whereas inventing a complex **string syntax** (with brackets, parentheses, and footnotes inside formulas) risks reinventing a fragile mini-language where established metadata containers already exist.
+
+---
+
+### Existing systems & standards across relevant communities
+
+#### 1. Data Provenance & Scientific Workflow Standards (W3C / FAIR / EOSC)
+* **W3C PROV (`PROV-O` / `PROV-DM` / `PROV-N`) + `P-Plan` & `ProvONE`:**
+  * *What it does:* The core W3C standard for data lineage (`Entity` $\to$ `Activity` $\to$ `Entity`). **ProvONE** (developed by DataONE specifically for ecological and earth-science repositories like KNB and the Arctic Data Center) and **P-Plan** extend PROV to represent reusable *workflow plans* as ordered steps with inputs, outputs, and parameters.
+  * *Gap:* Provides the boxes-and-arrows grammar, not the controlled vocabulary of ecological/accounting operations inside each step.
+* **CWL (Common Workflow Language) & Workflow Run RO-Crate:**
+  * *What it does:* JSON-LD/YAML packaging of multi-step computational pipelines and their execution provenance. Increasingly standard in European biodiversity projects (EOSC, Biodiversa+, B-Cubed).
+  * *Gap:* Tracks *scripts and files* rather than conceptual mathematical operations unless annotated with external ontology terms.
+
+#### 2. Geospatial & Earth Observation Lineage Standards (ISO / OGC)
+* **ISO 19115-1 / 19115-2 (`LI_Lineage` & `LE_ProcessStep`)** *(mandatory under EU INSPIRE)*:
+  * *What it does:* Standardises geospatial lineage as an ordered sequence of `ProcessStep` records (`description`, `rationale`, `source`, `LE_Processing` algorithm, spatial resolution). National environment and mapping agencies already use this.
+  * *Gap:* Inside `ProcessStep`, operation names are typically free text unless backed by a controlled vocabulary like yours.
+* **OGC `openEO` Process Graphs & Process Catalogue:**
+  * *What it does:* A JSON graph format with a standardised library of mathematical and spatial datacube operators. Remarkably, its operator granularity comes closest to your paper: e.g. `linear_scale_range`, `clip` (clamping to $[a,b]$), `aggregate_spatial` (polygon/zonal aggregation with a reducer), and `aggregate_temporal`.
+  * *Gap:* Built for EO raster execution rather than SEEA EA concepts (no $X_{60}$ piecewise condition curves, HEAs/ecosystem subtypes, or thematic index aggregation).
+* **GIScience Core Concept Transformation Vocabularies (`CCD` / `CCTV`, Kuhn & Scheider):**
+  * *What it does:* Formal OWL ontologies describing GIS analytical operations (field vs. object, zonal aggregation, areal interpolation, support change).
+  * *Gap:* Academic RDF reasoning tooling; far too heavy for practitioner indicator documentation.
+
+#### 3. Official Statistics & Accounting Metadata (UN / Eurostat / DDI)
+* **SDMX + VTL (Validation and Transformation Language) & GSBPM:**
+  * *What it does:* Maintained by UNSD, Eurostat, OECD, etc. (SEEA EA's institutional home). **GSBPM** documents statistical production phases (far too high-level: *"5.5 Derive new variables"*, *"5.7 Calculate aggregates"*). **VTL 2.0** is a formal expression language for documenting indicator transformations and aggregations on statistical tables.
+  * *Gap:* VTL works well once data are in tabular accounts, but does not naturally capture pre-accounting spatial ecology steps (plot $\to$ raster projection $\to$ EA polygon support).
+* **DDI-CDI (Data Documentation Initiative – Cross-Domain Integration):**
+  * *What it does:* A newer FAIR metadata standard explicitly designed to document step-by-step variable-to-indicator transformation pipelines across GIS, surveys, and official statistics.
+
+#### 4. Ecology, Biodiversity & SEEA Platforms
+* **ARIES for SEEA (`k.IM` / `k.LAB`, UNSD & BC3):**
+  * *What it does:* Uses semantic ontologies to annotate concepts, units, and spatial/temporal scales, automatically assembling provenance graphs for ecosystem accounts.
+  * *Gap:* Tightly coupled to the heavyweight `k.LAB` modelling engine; even ARIES does not offer a standalone, lightweight community vocabulary decomposing rescaling vs. aggregation order for external workflows.
+* **GEO BON's *BON in a Box*:**
+  * *What it does:* Documents biodiversity indicator workflows as modular **YAML pipeline specifications** linking R/Python steps via typed inputs/outputs—operationally a close cousin to `ecRxiv`.
+* **I-ADOPT (RDA) & STATO (OBO Foundry Statistics Ontology):**
+  * *What they do:* **I-ADOPT** (widely used in eLTER/ENVRI/EuropaBON) decomposes *what* a variable measures (property, entity, matrix, constraints), explicitly leaving *how it was computed* to provenance standards. **STATO** provides persistent URIs for statistical primitives (*weighted arithmetic mean*, *Winsorization*, *censoring*, *kriging*), which can be reused for method parameters.
+
+---
+
+### Trade-offs: Building on existing systems vs. your own (`ecRxiv`) system
+
+Looking at `NINAnor/ecRxiv`'s `R/template.qmd`, `ecRxiv` currently records a single flat YAML string:
+`SpatialAggregationPathway: Scale - Transform - Aggregate (length-weighted arithmetic mean) - Truncate`
+
+Here is how the options compare:
+
+| Approach | Strengths | Weaknesses / Risks |
+| :--- | :--- | :--- |
+| **A. Adopt a full external standard directly** *(e.g. W3C PROV / ISO 19115 XML / CWL)* | • Machine-actionable & FAIR out of the box.<br>• Handles branching workflows (like Pathways 8 & 9 in `aggregationPathways.png`) cleanly.<br>• Connects directly to EU/INSPIRE/EOSC infrastructure. | • **Way too heavy for ecologists** writing `.qmd` indicator reports.<br>• Obscures your paper's simple, memorable conceptual message.<br>• **Still lacks your SEEA EA operator terms**, so you have to define those anyway. |
+| **B. Purely custom string notation** *(current Recommendation 1 in `manuscript.qmd`)* | • **Zero entry barrier**; immediately readable in text, tables, and `ecRxiv` fact sheets.<br>• Tailored 100% to diagnosing aggregation displacement.<br>• Full agile control by your team. | • **Flat strings break down quickly:** adding `[...]` brackets, `(municipalities)` scales, `(area-weighted mean)` methods, footnotes, and multi-indicator branching (Pathways 8–9) turns a neat shorthand into an unparseable mini-DSL.<br>• Reviewers from geo-informatics / official stats may criticise ignoring PROV / ISO 19115. |
+| **C. Hybrid ("Controlled vocabulary + lightweight structured YAML mapped to PROV/ISO")** | • Keeps the **human-readable shorthand** for prose/tables *and* makes `ecRxiv` metadata clean, searchable, and validator-friendly.<br>• Positions your paper as supplying the **missing SEEA EA semantic vocabulary** that plugs *into* PROV / ISO 19115 rather than competing with them. | • Requires defining ~6–8 controlled step keywords and a tiny YAML list structure in `ecRxiv` instead of a single free-text line. |
+
+---
+
+### Practical suggestion for the manuscript & `ecRxiv`
+
+A **Hybrid approach (Option C)** gives you the strongest position both scientifically in `manuscript.qmd` and practically in `ecRxiv`:
+
+1. **In `manuscript.qmd` (Recommendation 1):**
+   * Present your **controlled vocabulary of elementary operations** (the 3 rescaling sub-steps + spatial aggregation + thematic aggregation, plus optional spatial prediction/projection) as the core standardising contribution.
+   * Present the linear string notation (`rel. → warp. → sp. agg. → clamp.`) explicitly as a **compact human-readable summary notation** for papers, tables, and quick comparison—and **avoid overloading it** with footnotes and nested parentheses.
+   * Add **2–3 sentences bridging to existing metadata standards**: note that for machine-readable documentation, each step in a pathway corresponds directly to a `ProcessStep` in **ISO 19115 (`LI_Lineage`)** or an `Activity`/`Step` in **W3C PROV (`ProvONE` / `P-Plan`)**, with aggregation estimators optionally linked to ontologies like **STATO**. That immediately satisfies FAIR/informatics reviewers.
+
+2. **In `ecRxiv` (`R/template.qmd` metadata):**
+   * Consider evolving `SpatialAggregationPathway` from a free-text string into a **minimal structured YAML sequence** (from which `ecRxiv`'s `_common.R` can *automatically render* the compact string badge for the HTML table, while also allowing automated validation and future JSON-LD/`PROV` or ISO 19115 export):
+     ```yaml
+     aggregationPathway:
+       - step: relativise
+         spatialUnit: plot
+       - step: warp
+         method: piecewise-linear (X60)
+       - step: aggregate_spatial
+         fromUnit: plot
+         toUnit: EA
+         method: area-weighted arithmetic mean
+       - step: clamp
+     ```
+   * That stays dead simple for R/Quarto authors, avoids string-parsing headaches during `ecRxiv` code review, and aligns cleanly with W3C PROV and ISO 19115 underneath.

@@ -473,13 +473,18 @@ knitr::include_graphics("../img/aggregationPathways.png")
 
 # Recommendations {#sec-rec}
 
+<!-- Despite all my criticism above, I think that the recommendations in this section are spot on, they are the right recommendations to make. 
+The text could be polished a bit (e.g. using AI inspirations...?), but the messages are very fine. (Maybe only recommendation #5 is something that does not fit this paper, because it does not really flow from what we discuss here... it is very valid, but it would deserve its own paper.)
+I still made a couple of comments below.  -->
+
 Based on the above discussion and examples, we here summarise five recommendations for avoiding some of the pitfalls from having a too casual approach to the choice of aggregation pathways.
 
 ### 1. Report the aggregation pathway, using standardised terminology {.unnumbered}
 
 ECAs should be accompanied by detailed indicator documentation where a precise description of the steps in the aggregation process is presented.
 Verbose descriptions can be supplemented or replaced by a standardised short-hand notation that we present in the following. 
-We suggest using the terms as described in @fig-term, @tbl-terms and elsewhere in the paper: scale, truncate (abbreviated to *trunc.*), transform (*trans.*), spatial aggregation (*sp. agg.*), thematic aggregation (*th. agg.*), and spatial statistics (*sp. stat.*).
+We suggest using the terms as described in @fig-term, @tbl-terms and elsewhere in the paper: scale, truncate (abbreviated to *trunc.*), transform (*trans.*), spatial aggregation (*sp. agg.*).
+<!-- I suggest focussing on the main topic here too.  -->
 These terms can be abbreviated as shown in the parentheses, and placed together into a single string, where operations performed simultaneously are enclosed in square brackets.
 For example, pathway 1 in @tbl-pathways can be annotated as $scale - trunc. - trans. - sp. agg.$
 If the three normalisation steps are performed simultaneously this can be written as $[scale - trunc. - trans.] - sp. agg.$
@@ -493,13 +498,32 @@ We use the term spatial projection (projection or *proj.* for short) to encompas
 Thus, pathway 7 in @tbl-pathways can be written as $proj. - norm. - sample - sp.agg.$.
 The type of model used for the spatial projection can be added as a footnote.
 
+<!-- Note: I checked with copilot if there is an established ontology that we could reuse here. Apparently there is no ready-made solution (which is good news, because we are definitely innovating here), but we can make your notation slightly cleaner, in a way that offers also a link towards established ontologies. 
+We should present our elementary operations (the 3 rescaling sub-steps + spatial aggregation) as potential additions (as a "controlled vocabulary") to existing metadata standards (e.g. W3C ProvONE / P-Plan). And keep the "linear string notation" (rel. → warp. → sp. agg. → clamp.) only as a compact human-readable summary notation for papers, tables, and quick comparison (without overloading it with footnotes and nested parentheses). Otherwise (in ecRxiv) we should probably require a more structured representation, e.g. in the yaml header, like this: 
+     ```yaml
+     aggregationPathway:
+       - step: relativise
+         spatialUnit: plot
+       - step: warp
+         method: piecewise-linear (X60)
+       - step: aggregate_spatial
+         fromUnit: plot
+         toUnit: EA
+         method: area-weighted arithmetic mean
+       - step: clamp
+     ```
+From this `ecRxiv`'s `_common.R` could then *automatically render* a compact string badge for the HTML table, while also allowing automated validation for a future JSON-LD/`PROV` or ISO 19115 export. See more details under "Question 2" in the copilot discussion: manuscript\rescaling_steps_terminology.md. -->
+
 Besides making the indicator workflow itself more transparent and reproducible, we believe this recommendation would help raise the general awareness about aggregation displacement in ecosystem accounting, both among users and developers.
 It will make the interpretation of ECAs less prone to misunderstanding and misuse, as well as making troubleshooting easier, for example when trying to identify the reason why two ECAs produce dissimilar indicator values from the same underlying data.
 
 ### 2. Normalise variables early, but at the scale where the reference levels are relevant {.unnumbered}
 
 Normalising variables early in the aggregation pathway means that you are aggregating normative measures of condition, which is generally what you want in ECAs (@sec-norm, **Example 3**).
-But just like variables and indicators, reference levels also have a spatial resolution, and they should only be used to normalise variables that are at a scale which is relevant to the way the reference levels are defined, i.e. they are at a commensurable scale (**Example 1**).
+But just like variables and indicators, reference levels also have a spatial scale, and they should only be used to normalise variables that are at a scale which is relevant to the way the reference levels are defined, i.e. they are at a commensurable scale (**Example 1**).
+<!-- Maybe you could extend this with something like *"be specific about the 'scale' when setting RLs, e.g. in an expert elicitation/deliberation process, 
+and expect that above X_100 (or below X_0) values should not "compensate" at this scale"* ...or similar. 
+(I know this is also off-topic, but this is the other side of the coin here.) -->
 
 ### 3. Use a similar aggregation approach for all indicators in the same assessment {.unnumbered}
 
@@ -521,6 +545,8 @@ ecRxiv also includes standardised metadata reporting schemes with fields for eco
 
 ### 5. Do not aggregate indices, unless you know all aggregation operations are commutative {.unnumbered}
 
+<!-- I think that this is also a good and important advice... But I would not make it a stabnadlaone point here, because it is off-topic from the perspective of this paper... (This could / shoudl be the topic of a dedicated paper!!! ) -->
+
 When spatially aggregating indices (@tbl-pathways; pathway 8) you loose the ability to give different weights to different indicators.
 If indicators use different and uniquely tailored weighting schemes, 
 then applying a common weighting scheme for their index overrules this. 
@@ -529,10 +555,10 @@ and then re-calculating indices when needed (@tbl-pathways; Pathway 9).
 This will ensure that nested accounts will be comparable, i.e. that they will present the same index values independent of which spatial units the indices first are calculated for.
 
 
-### 6. Do not present variables and their respective indicators as alternative evidence {.unnumbered}
+### 6. Do not present aggregated variables as an alternative evidence {.unnumbered}
 
 Aggregation displacement causes a divergence in the type of information held in ecosystem condition variables versus ecosystem condition indicators, and spatially aggregated indicators should not be interpreted as normalised versions of aggregated variables.
-Therefore, aggregated variables and the associated aggregated indicators cannot act as alternative evidence or interpretations for the ecosystem condition.
+Therefore, aggregated values of the variables (and the associated indicator values) cannot act as alternative evidence or interpretations for the ecosystem condition.
 While this may initially seem like a democratic and transparent approach to reporting, this practice places a significant burden on both the end user and the indicator developer.
 Misunderstandings and misuse can ensue, for example by taking the variable value and assigning it the same interpretation as the indicator value.
 At the very least, the developer must clarify to the user how the two metrics may have diverged during spatial aggregation and normalisation, complicating the comparison of their respective information.
