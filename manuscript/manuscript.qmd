@@ -295,12 +295,13 @@ Indicators and variables are sometimes presented side-by-side in ecosystem condi
 This is also recommended practice following the SEEA EA [@unitednations2024, ch. 5.3.4].
 This practice in unproblematic in the (rare) case where an indicator is obtained by a strictly linear normalisation of the variable, but it cannot be recommended when the normalisation involves truncation (**Example 2**) and/or transformation (**Example 3**).
 
-<!-- IMHO it would also be nice to include (a redrawn version of) Rastetter's original Fig.1 (or its concave counterpart) to the figure. I think the curved functions would help the reader to interpret the figure, and then also to understand our "piecewise linear" ones.    -->
+<!-- IMHO it would also be nice to include (a redrawn version of) Rastetter's original Fig.1 (or its concave counterpart) to the figure. I think the curved functions would help the reader to interpret the figure, and then also to understand our "piecewise linear" ones. 
+The new fig with the Jensen's inequality already helps (it's a nice one, it was not there in my printed coy yet, on which I made my comments), but maybe I would still include Rastetter's original, too. This way tehre would be 3 panels in the first series, and 3 panels also in the second one.  -->
 ```{r fig-agg1}
 #| echo: false
 #| fig-cap: |
 #|  When normalisation functions are non-linear, indicator values (y-axis) differ depending on whether they are calculated from the mean of the variable values ($\bar{V}$), which gives the value $\bar{i}$, or if they are aggregated as the mean if the indicator values (yielding $\hat{i}$; blue horisontal line). The difference between $\bar{i}$ and $\hat{i}$ is referred to in this paper as aggregation displacement. If the form of the function is predominantly decelerating, as in pane A near the upper truncation at $X_{100}$, then $\bar{i}<\hat{i}$. If the form of the function is predominantly accelerating, as in pane B due to the piece-wise linear transformation around the $X_{60}$ value, then $\bar{i}>\hat{i}$. $V_1$ and $V_2$ are variable values, and $f(x_1)$ and $f(x_2)$ are their corresponding indicator values. The solid coloured line represents the normalisation function f(V). Modified from Rastsetter (1991).
-#| out-width: 600
+#| #| out-width: 600
 knitr::include_graphics("../img/aggregation_bias_refactored_v2.PNG")
 ```
 
@@ -316,6 +317,14 @@ knitr::include_graphics("../R/figures/jensen_inequality_circular.png")
 
 ::: callout-note
 **Example 2 -- Wolves**\
+
+<!-- Note: the use of the term "ecosystem asset" is also quite confusing here (the correct term should IMHO be EAA). 
+This means that this could then also be an example for hierarchical aggregation, 
+where the values of EAA1, EAA2, & EAA3 are then aggregated to a higher-level (e.g. national) EAA.
+Another, more nuanced problem is that municipalities (as spatial units) are probably too small for a highly vagile animal like wolf. 
+The smallest spatial unit for this variable that can be meaningfully assessed (and thus used as an EAA... and also as a HEA, i.e. to set reference population levels) is probably something like the fylke / region. (This is easy to correct, just replace "municipality" with "fylke".) 
+Both this and the ASPT boxes have good messages but IMHO they are a bit too verbose and colloquial/meandering... 
+...so maybe you could consider asking advice from a LLM for thightening them. (?) -->
 
 This hypothetical example (@tbl-wolf) shows how different the interpretation of a variable and an indicator can become when the information is spatially aggregated.
 More specifically, it shows how spatial compensation in the spatial aggregation of variables leads to aggregation displacement and a discrepancy between the variable and the indicator.\
@@ -333,7 +342,7 @@ However, for the EAA seen overall, the population size is actually equal to the 
 Instead, the spatially aggregated indicator value describes the ecosystem condition for the different *areas* in terms of wolf under-abundance.
 Then we see that the first ecosystem asset has more wolves than we would expect under the reference condition, whereas the other two have less.
 Because variable values above X~100~ are truncated, the high wolf numbers in EA 1 does not compensate for the low indicator value in assets two and three, and hence the mean indicator value is less than the sum of the variable values divided by the sum of the X~100~values.
-But the high wolf numbers in asset 1 *does compensate* when looking at the aggregated variable value.
+But the high wolf number in asset 1 *does compensate* when looking at the aggregated variable value.
 :::
 
 <!-- It is sometimes worth going back to the variable, and see if it can be defined differently to avoid this kind of confusion. Wolf numbers could in this example be converted to wolf density. -->
@@ -359,6 +368,7 @@ with truncation, scaling, and transformation, in that order.
 The value obtained after the first two steps is called an EQR (ecological quality ratio), 
 and the value obtained after the third step is called nEQR 
 (normalised EQR, and true indicator values *sensu* SEEA EA; @van_de_bund_ecological_2007).
+<!-- FWIW, SELINA D3.3 is also citable here, in Section 7.2 we gave quite a good SEEA-EA-perspective description of the WFD with Hanno.  -->
 Spatial aggregation, the way that we use the term here, is not done for the WFD.
 Instead, the aggregated reporting metric is the proportion of water bodies in each of the five condition categories 
 ("bad", "poor", "moderate", "good", "high"), 
