@@ -290,12 +290,12 @@ Aggregated indicators reflect the average ecosystem condition, where areas in ve
 The spatially aggregated variable on the other hand, may reflect something like a sum of individuals, an average of a population, or some other aspect where values above and below the reference levels are able to compensate for each other.
 The information held by the indicator is also different from that of the variable since additional ecological knowledge can be introduced via the reference levels.
 
-In the statistical standard and recommended guidelines for ecosystem accounts [@unitednations2024; -@unitednations2022], there is no mention of aggregation displacement, and there seems to be little awareness in general of its meaning and the ramification of choosing different spatial aggregation pathways for variables.
+In SEEA EA [@unitednations2024; -@unitednations2022] there is no mention of aggregation displacement, and there seems to be little awareness about this issue in the ecosystem accounting community, either.
 Indicators and variables are sometimes presented side-by-side in ecosystem condition assessments or accounts.
 This is also recommended practice following the SEEA EA [@unitednations2024, ch. 5.3.4].
 This practice in unproblematic in the (rare) case where an indicator is obtained by a strictly linear normalisation of the variable, but it cannot be recommended when the normalisation involves truncation (**Example 2**) and/or transformation (**Example 3**).
 
-
+<!-- IMHO it would also be nice to include (a redrawn version of) Rastetter's original Fig.1 (or its concave counterpart) to the figure. I think the curved functions would help the reader to interpret the figure, and then also to understand our "piecewise linear" ones.    -->
 ```{r fig-agg1}
 #| echo: false
 #| fig-cap: |
