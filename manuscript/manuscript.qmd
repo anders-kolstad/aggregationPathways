@@ -221,6 +221,12 @@ At the scale of ecosystem assets, the variable and the reference levels are at a
 
 # Spatial prediction: fitting data to ecosystem assets
 
+<!-- I think in this section you goo quite deep into topics that are "rabbit holes" for this paper. 
+And from the perspective of these topics you are just scratching the surface, and for some of them 
+(especially for the design-based vs model-based paradigms) you are saying "dangerous things" that 
+may well irritate people familiar with these topics. 
+I would probably avoid or minimise most of these topics -- they don't help to get your main message through. -->
+
 In SEEA EA, information about ecosystem condition is made spatially explicit by assigning variable or indicator values to ecosystem assets.
 This process requires some spatial manipulations of data, or scale changes [@ewert2011].
 The type of manipulation depends on the spatial resolution of the underlying data, as well as the size and configuration of the ecosystem assets.
@@ -239,26 +245,37 @@ Similar problems can also occur in subsequent aggregation steps of the indicator
 
 Sparse data refers to datasets where variable values are assigned to singular points or isolated small areas.
 In these cases, there will be a lot of area inside each ecosystem asset for which we have no direct information, and some ecosystem assets may have no data at all.
-Spatial prediction can be used to assign variable or indicator values to all areas (as is required in the SEEA EA framework).
+Spatial prediction can be used to assign variable or indicator values to all assets (as implied by the SEEA EA framework).
 Both **design-based** and **model-based** approaches are valid under SEEA EA. Model-based approaches (e.g. interpolation) generally make variables easier to aggregate spatially since the spatial structure of the variables will already be accounted for via the prediction process.
-For example, if using interpolation to create local predictions for a variable across an ecosystem asset, then a simple systematic sampling of the field of values across the ecosystem asset will be valid, and give representative grounds for statistical inference [@brus2021].
+<!-- This is a very partial / superficial introduction to the two "approaches". You are skipping many crucial points (e.g. the critical assumption for DB approaches, which is that the sample *must* be representative for the studied "population".  -->
+For example, if using interpolation to create local predictions for a variable [across an ecosystem accounting area]{.mark}, 
+<!-- N.B. I have corrected "asset" to EAA here, and "area" to "asset" in the snetence above. This is more aligned with the SEEA EA meaning of these terms this way. 
+But IMHO this whole para should be dropped or drastically reduced. -->
+then a [simple systematic sampling of the field of values across the ecosystem asset will be valid, and give representative grounds for statistical inference [@brus2021].]{.mark}
+<!-- well, most statisticians would argue heavily against this statement. There is a lot that needs to be in place that such a (re)sample from 
+a predicted population would even be unbiased. And estimating variance/uncertainty would be an even more monstrous task. -->
 However, transparency, validity and simplicity are all very desirable properties from ECAs, which favours a design-based approach that makes no modeling assumptions [@brus2021].
 From here on, we will focus on design-based approaches.
 
-For design-based approaches, one can assign values to areas via simple aggregation functions used on data values that fall within a given ecosystem asset.
-Many aggregation functions are available, such as sum, worst-rule, different percentiles, arithmetic, geometric, or harmonic means [@unitednations2024 §5.54].
+For design-based approaches, one can assign values to areas via simple aggregation functions used on data values that fall within a given [ecosystem asset]{.mark}.
+<!-- I guess this should also be EAA -->
+Many central tendencies (e.g. arithmetic mean, geometric mean, median) or other aggregation functions (e.g.sum, maximum, minimum, which is often called "one out all out" principle in practice) are available [@unitednations2024 §5.54].
+<!-- The "det verste styrer" is called "one-out-all-out" in English. -->
 In addition, non-parametric techniques also exist, such as Monte Carlo resampling [@metode2026], and can be used to possibly obtain better descriptions of the uncertainty in the estimates.
+<!-- The rest of this paragraph is quite shaky, the assumption of a "random process" only pertains to the "model-based" world so it is out of context here (and I guess you are alluding to "mixed" approaches like SAE, but this is not really clear from the text, and would need much more explanation which is probably not worth the effort).  -->
 If the inclusion probabilities are known, or they can be estimated, then the Horvitz-Thomson estimator for the sum or the mean (and variance) of a spatial sample is appropriate and useful, especially when the data originated from a stratified sample [@horvitz1952].
 Depending on the random process used to select the sampling points we may need to account for the spatial structure (spatial autocorrelation) of the data when doing this aggregation.
 This can be addressed in several ways, such as model-assisted approaches [@brus2021], e.g. using regression models [@brus2000].
 
 Spatial non-independence can also be controlled for in some way by adding an intermediate aggregation step via homogeneous areas (domains), ecosystem assets or some smaller basal spatial units.
+<!-- But what's even more problematic is making broad statements that (a largely unexplained) "something else" was also possible, without citing any references (or explaining it in detail...) This is something we should better avoid. -->
 In our experience, the choice of which area units to use when doing this step-wise aggregation is often not reflected much upon.
 In some cases the areal units are even decided politically, for example to administrative units, with little ecological justification for this choice.
 However, this decision clearly affects the results of the spatial aggregation via a well-described (but often forgotten?) issue referred to as the **modifiable area unit problem (MAUP)** [@openshaw1984; @alexandridis_2010].
 The MAUP can lead to inconsistencies between repeated or nested ECAs, leading to confusion and mistrust.
 This is unfortunate, as it is important for decision makers to see that the information they are basing their decision on is robust and insensitive to aggregation methods [@vanbeurden1999].
 One option to reduce this discrepancy and arbitrariness is to use ecologically motivated areal units in the step-wise aggregation such as homogeneous ecosystem areas [@vallecillo2022] or homogeneous impact areas [@kolstad_making_2024].
+<!-- Well, the first and the last sentences of this para essentially misrepresents the purpose of HEAs (which is connected to RLs). It is not really clear what you mean by "intermediate aggregation", I guess what you want to say something similar to my point about "hierarchically nested EAAs" above. I think that is an important point, but we should expand it in a bit more detail, and with the "proper" terminology (nested EAAs, instead of HEAs).  -->
 
 # Aggregation displacement and spatial compensation {#sec-agg}
 
