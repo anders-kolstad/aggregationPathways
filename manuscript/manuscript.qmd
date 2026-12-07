@@ -413,6 +413,22 @@ at least if many of the original measurements are in or close to the X~100~ valu
 
 # Aggregation pathways {#sec-pathways}
 
+<!-- This section and the related figure are maybe the central message of the paper.
+Your list of "pathways" is, however, somewhat ad hoc, and it contains several "incomparable" cases with different endpoints (inputs / outputs)
+Why don't you settle on a specific pair of endpoints, and set up a systematic comparison of all possible valid permutations?
+E.g. if we agree that the main focius of this paper is the 3 main "substeps" of rescaling, plus spatial aggregation, then our pathways would be 
+the 12 possible permutations of the "relativise-clamp-warp-aggregate" steps 
+(R, C, W, A; with my suggested replacements for scale-truncate-transform, respectively).
+((In principle there could be 4!, i.e. 24 permutations, but as far as I understand R must always precede W, which halves the number.))
+So far your list covers 4 of the 12 possibilities: RCWA (current pathways 1, 7 and partly 3); ARCW (2 and partly 3); CRWA (5); and RWAC (6).
+It would IMHO be very interesting to look into the remaining ones, too, if some don't make any sense then say it out loud, etc. 
+The remaining "pathways" should then probably be dropped, or discussed more as a "broader context" 
+into which our 12 pathways should fit, rather than additional pathways.
+(For the current "pathway 3" WFD is actually a good example: this is what happens if there are multiple measurements in the same water body that need to be aggregated before applying pathway 1. But the prioor aggregation step is something that I would not conceptualise as spatial aggregation step within SEEA EA, 
+it is rather "just" dta preprocessing to get to a single "data point" for a single ecosystem asset.
+A modification of Pw3 can also be interesting form the perspective of nested EAAs, which should probably also be discussed in this section.
+  -->
+
 We introduce the term aggregation pathway to describe the order of the steps used to go from a variable at the measurement scale, to a spatially aggregated metric, usually an indicator, that describes the ecosystem condition for a larger area.
 In @tbl-pathways we show some aggregation pathways that we have come across, and some that we see as potential new pathways.
 The examples are non-exhaustive, and serve mainly as illustrations.
