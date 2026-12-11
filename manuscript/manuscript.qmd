@@ -74,7 +74,7 @@ library(ftExtra)
 The world is facing a nature crisis of a magnitude that demands urgent political action and international coordination [@ipbes_global_2019].
 Ecosystem accounting has been put forward as a framework for building the knowledge base needed to support these decisions [@bagstad_lessons_2021; @grondard_ecosystem_2021].
 Ecosystem accounts are environmental assessments designed to communicate the status and trends of ecosystem extent and condition at a scale and in a format relevant to decision makers [@edens2022; @comte2022].
-In ecosystem condition accounting (ECA), **metrics** (terms in bold are defined in ecTerms, version 0.1.0) that describe condition at specific locations are often **aggregated spatially** to produce a single value for a larger area.
+In ecosystem condition accounting (ECA), metrics that describe condition at specific locations are often **aggregated spatially** to produce a single value for a larger area (terms in bold are defined in ecTerms, version 0.1.0; Kolstad et al. [-@ecterms]).
 Such knowledge synthesis condenses real-world ecological complexity into information that is accessible and potentially actionable at a political level [@king2024].
 However, the method used for spatial aggregation shapes how a metric should be interpreted, as well as the descriptive properties and normative claims it can support [@allain2018].
 Without a clear understanding of the pitfalls of spatial aggregation, accounts risk introducing unintended and undetected systematic bias into decision making.
@@ -97,15 +97,17 @@ Indicator developers must therefore recognise how their methodological choices s
 The paper is also intended for those who commission or communicate ecosystem accounts, such as statistical bureaus and environmental agencies; for these users, we provide concrete recommendations on interpreting accounts that combine both condition variables and condition indicators.
 Throughout the paper, we use three examples to illustrate the practical consequences of choosing different aggregation pathways.
 
-{{< include terms_table.qmd >}}
 
 # Reasons for normalising variables {#sec-norm}
-Before going on to discuss why the effect of spatial aggregation depends on whether the metric is a condition variable or an indicator, we need to first deliberate on what indicators are and why we need them. 
+Before going on to discuss why the effect of spatial aggregation depends on whether the metric is a condition variable or an indicator, we need to first deliberate on what indicators are and why we need them.
+Indicators are usually created by **normalising** condition variables. 
+This operation is referred to as re-scaling in SEEA EA [@unitednations2024]), but here we use the term as it is defined in ecTerms version 0.1.0 [@ecterms]. 
+The mathematical part of this normalisation contains several steps (@fig-term),
+and two or more **reference levels** are needed to convert variables into indicators [@czúcz; @unitednations2024].
+
 Normalisation of ecosystem condition variables to produce indicators serves at least three purposes.
 Firstly, it gives a normative interpretation of a variable, defining a good and a bad state (and possibly one or more indermediate states), and simultaneously a directionality to determine whether something is getting better or worse over time [@czucz_selection_2021].
 Although some variables may have normative properties (due to decisions about how they are chosen, defined, aggregated or presented [@allain2018]), the **normalisation** of variables into indicators makes them explicitly normative by introducing a clear directional interpretation, where increasing values always refer to an increase in condition in the direction of a **reference condition**.
-The mathematical part of this normalisation contains several steps (@fig-term).
-Two or more **reference levels** are needed to convert variables into indicators [@czúcz; @unitednations2024].
 
 Secondly, normalisation sets a limit to how much a high variable value in one place can **compensate** for a low value somewhere else, and vice versa [@pedersen2016].
 This is because **truncation** effectively means that when spatially aggregating an indicator, one is always aggregating the negative deviations from the upper reference level X~100~, and ignoring any positive deviations which would otherwise compensate for the negative ones (see **Example 2**).
@@ -124,7 +126,7 @@ This is commonly referred to as *the* reason for normalising variables, not leas
 knitr::include_graphics("../img/terminologi.png")
 ```
 
-# The challenges and rationale for spatial aggregation in ecosystem condition accounting
+# The reason for spatial aggregation in ecosystem condition accounting, and some challenges
 
 Spatial aggregation of data refers to the conversion of fine-resolution data into coarser-resolution data and, depending on both the purpose and the nature of the metric, there can be several reasons for both performing and refraining from spatial aggregation.
 Readers are referred to @allain2018 for a more comprehensive review of different reasons for spatially aggregating variables.
@@ -150,11 +152,7 @@ If a variable is collected opportunistically, with sampling sizes or sampling ef
 Spatial aggregation can have several consequences that may or may not be desirable, such as smoothing out spatial variability, which can mask local patterns and trends.
 This _smoothing out_ makes the data and its inherent information less suitable for some use cases, such as depicting spatial variation that can be used to support local land-use planning, for aiding a debate about spatial conflicts, or for identification of high risk areas [@vanbeurden1999].
 
-<!-- ## Matching the scale of variables and reference levels -->
-
-Similar to variables, the reference levels used for normalising variables also have a spatial delineation, i.e. an area where they are valid, which can be different from that of the variable.
-For example, variable values may exist for unique 10 × 10 m grid cells, but the reference levels may be created with a different spatial scale in mind, for example municipalities, or they can be uniform across the entire **ecosystem accounting area** (e.g. a natural zero).
-The bilberry example (**Example 1**) shows that, to ensure variables and reference levels are at a commensurable spatial scale, sometimes variables need to be partly spatially aggregated before they can be normalised.
+Variable may also need to be spatially aggregated in order to ensure variables and reference levels are at a commensurable spatial scale before normalisation can occur (**Example 1**).
 
 
 
@@ -171,11 +169,11 @@ X~0~ is a natural zero (bilberry completely absent).\
 
 {{< include table_bilberry.qmd >}}
 
-The bilberry indicator exemplifies different spatial resolutions for the variable and for the reference levels (@tbl-bilberry).
+The bilberry indicator exemplifies what happens when there is a mismatch in the spatial support of the variable and the reference levels (@tbl-bilberry).
 The variable is recorded at the scale of vegetation plots.
-The reference level however, is designed with a regional spatial scale in mind, especially because of how it encompasses the known variation in forest types in each county to estimate the mean bilberry coverage under the reference condition.
+The reference level however, is designed with a county level scale in mind, especially because of how it encompasses the known variation in forest types in each county to estimate the mean bilberry coverage under the reference condition.
 Because the normalisation includes a truncation step, normalising the variable at the plot scale (pathway 1; @fig-agg1) does not allow overshooting values in plot 2 to compensate for lower values in plot 1 when spatially aggregating the indicator values.
-When normalising at the plot scale in this case, one is essentially aggregating only the negative deviations from the upper reference level X~100~, and the aggregated indicator value becomes negatively displaced (0.55) relative to when aggregating variable values (0.9).
+When normalising at the plot scale in this case, one is essentially aggregating only the negative deviations from the upper reference level X~100~, and the aggregated indicator value becomes negatively displaced (0.55) relative to when aggregating variable values (0.95).
 Given that X~100~ is defined for the extent of the aggregated area and not for each individual plot, it would make more sense for this indicator to follow pathway 3 (@tbl-pathways) by spatially aggregating the variable from plot scale to counties to allow spatial compensation between plots.
 At the scale of counties, the variable and the reference levels are at a commensurable scale, and the variable can be normalised and potentially aggregated further.
 :::
@@ -256,11 +254,13 @@ X~0~ = no wolves.
 {{< include table_wolves.qmd >}}
 
 When species-based indicators are aggregated to the regional level, it is common for the general public to interpret this value (0.5) as the status for this species, for example the conservation status.
-However, for the region seen overall, the population size is actually equal to the expected population size in the reference condition.
+However, for the region seen overall, the population size is actually equal to the expected population size in the reference condition (25).
 Instead, the spatially aggregated indicator value describes the ecosystem condition for the different *areas* in terms of wolf under-abundance.
 Then we see that area 1 has more wolves than we would expect under the reference condition, whereas the other two have less.
-Because variable values above X~100~ are truncated, the high wolf numbers in area 1 does not compensate for the low indicator value in areas 2 and 3, and hence the mean indicator value is less than the sum of the variable values divided by the sum of the X~100~values.
+Because the indicator has truncated values above X~100~, the high wolf numbers in area 1 does not compensate for the low indicator value in areas 2 and 3, and hence the mean indicator value is less than the sum of the variable values divided by the sum of the X~100~values.
 But the high wolf number in area 1 *does compensate* when looking at the aggregated variable value.
+Note also that even with scaling only (i.e. no truncation or transformation), the regional mean variable (0.83) differs from the ratio between the regional sums for the variable and the reference abundance (25/25 = 1). 
+This aggregation displacement is due to the spatially variable reference level which makes the ratio for the variable and the reference level to scale non-linearly. 
 :::
 
 
@@ -285,8 +285,7 @@ with truncation, scaling, and transformation, in that order.
 The value obtained after the first two steps is called an EQR (ecological quality ratio), 
 and the value obtained after the third step is called nEQR 
 (normalised EQR, and true indicator values *sensu* SEEA EA; @van_de_bund_ecological_2007; @czúcz).
-Spatial aggregation, the way that we use the term here, is not done for the WFD.
-Instead, the aggregated reporting metric is the proportion of water bodies in each of the five condition categories 
+The aggregated reporting metric is the proportion of water bodies in each of the five condition categories 
 ("bad", "poor", "moderate", "good", "high"), 
 separated by the non-terminal reference levels. \
 
@@ -294,7 +293,7 @@ When WFD data is put into use in other contexts, however, aggregation becomes im
 and it is crucial that aggregation is done after the (scaling and) transformation step, 
 because the transformation (using a stepwise-linear function) adds ecological meaning to the data.
 As the example in @fig-aspt shows, 
-the ecologically meaningful interpretation is that the EAA has "poor" condition at time 1, improving to "moderate" condition at time 2.
+the ecologically meaningful interpretation is that the EAA has "poor" condition at time 1, improving to *moderate* condition at time 2.
 When aggregation is erroneously done before transformation, however, 
 the same measurements suggest that condition is "bad" and deteriorating.
 This illustrates that an ecosystem condition indicator account cannot be derived directly from an ecosystem condition variable account in conjunction with reference levels, 
