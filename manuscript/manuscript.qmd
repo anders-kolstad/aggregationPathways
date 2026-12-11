@@ -126,34 +126,16 @@ This is commonly referred to as *the* reason for normalising variables, not leas
 knitr::include_graphics("../img/terminologi.png")
 ```
 
-# The reason for spatial aggregation in ecosystem condition accounting, and some challenges
+# Reason for spatial aggregation in ecosystem condition accounting
 
 Spatial aggregation of data refers to the conversion of fine-resolution data into coarser-resolution data and, depending on both the purpose and the nature of the metric, there can be several reasons for both performing and refraining from spatial aggregation.
-Readers are referred to @allain2018 for a more comprehensive review of different reasons for spatially aggregating variables.
-As we will illustrate below, there are several requirements in the SEEA EA that make spatial aggregation necessary.
-
-Generally, spatial aggregation increases the clarity and accessibility of a metric because it simplifies or compresses the information, sometimes into just a single number (total aggregation).
-This may be necessary in some cases of ecosystem accounting when information is required at a relatively high administrative level (e.g. nations) and when variables and indicators need to be presented in standardised tables which don't allow for describing a lot of spatial variation.
-
-Sometimes aggregation of a metric is required for it to actually fit its purpose and become relevant to what it is designed to describe.
-For example, a hypothetical variable "*proportion of total land area above critical nitrogen load",* informed from a spatial map of nitrogen loads, would only make sense if data was aggregated across some defined area.
-The reason and need for aggregation may therefore originate in the original idea for the metric.
-
-Data may also be only partly aggregated, or the same metric may be presented at different levels of aggregation [@allain2018].
+There are several requirements in the SEEA EA that make spatial aggregation necessary.
+One very important reason is that ECAs are often careted to provide information at at a relatively high administrative level (e.g. nations), and that variables and indicators need to be presented in standardised tables which don't allow for describing a lot of spatial variation.
 A minimum level of aggregation may be decided based on uncertainties in the data: high spatially resolute data may be imprecise at fine scales, leading to false sense of certainty and potential misinterpretation [@lyytimäki2013], but these same data seen over a larger area may be assumed to converge on some true value, making spatially aggregated data better suited for communication to users.
-Other common arguments for performing spatial aggregation are to ease visualisation and to allow relevant comparisons [@allain2018].
-For example, ecosystem condition metrics can be visualised on a map, but when both the spatial resolution and spatial variation is high, maps become too complex, even unintelligible.
-It is therefore common to partially aggregate the data and provide a coarser map.
-Similarly, one may choose to aggregate such that the spatial resolution matches some meaningful delineation, notably ecosystem assets in SEEA EA [@unitednations2024, §3.5], which makes it possible to compare the ecosystem condition between these areas.
-
 Spatial aggregation of ecosystem condition metrics may also be used to alleviate issues of spatial auto-correlation and a biased sample.
-If a variable is collected opportunistically, with sampling sizes or sampling effort varying between areas, a step-wise, hierarchical, spatial aggregation via intermediate-sized, homogeneous areas, can be used as a post-stratification method to make a sample more representative [@boyd_2024].
-
-Spatial aggregation can have several consequences that may or may not be desirable, such as smoothing out spatial variability, which can mask local patterns and trends.
-This _smoothing out_ makes the data and its inherent information less suitable for some use cases, such as depicting spatial variation that can be used to support local land-use planning, for aiding a debate about spatial conflicts, or for identification of high risk areas [@vanbeurden1999].
-
-Variable may also need to be spatially aggregated in order to ensure variables and reference levels are at a commensurable spatial scale before normalisation can occur (**Example 1**).
-
+If a variable is collected opportunistically, with sampling sizes or sampling effort varying between areas, a step-wise, hierarchical, spatial aggregation via intermediate-sized, homogeneous areas, can be used as a post-stratification method to make a sample more representative [@boyd_2024]. 
+Variables may also need to be spatially aggregated in order to ensure variables and reference levels are at a commensurable spatial scale before normalisation can occur (**Example 1**).
+Readers are referred to @allain2018 for a more comprehensive review of different reasons for spatially aggregating variables.
 
 
 ::: callout-note
