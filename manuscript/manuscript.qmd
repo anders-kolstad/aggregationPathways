@@ -1,5 +1,5 @@
 ---
-title: On the spatial aggregation of condition metrics for ecosystem accounting
+title: Spatial aggregation of ecosystem condition metrics: the importance of aggregation pathways
 author:
   - name: Anders Lorentzen Kolstad
     email: anders.kolstad@nina.no
@@ -27,7 +27,7 @@ author:
     affiliations:
       - ref: nina
 abstract: |
-  In face of the ongoing nature crisis, the international community is setting targets and deciding on actions to combat the current biodiversity loss. For this to be effective they need tools to accurately describe the current situation and to monitor trends in ecosystems over time. Ecosystem condition accounting (ECA) is one such tool that use variables and indicators to describe key ecosystem characteristics, reflecting their condition and deviations from a reference condition. Because the purpose is to inform decisions at relatively high political levels, these ECA metrics are often spatially aggregated to represent larger areas, such as countries. However, spatial aggregation of information has the potential to alter the descriptive and normative interpretations one can make from these metrics. For example, aggregation displacement causes the information held in variables and indicators to diverge when these are aggregated spatially. This process is influenced also by the order of steps involved in normalising and aggregating variables, i.e. the aggregation pathway. Although aggregation displacement and the type of aggregation pathway chosen for the indicator clearly impact both the indicator values and their interpretation, there are no clear guidelines or discussion of these topics in the SEEA EA standard for ecosystem accounting. This paper outlines the consequences of different aggregation pathways, emphasising their impact on the credibility of ECAs, and how these are interpreted by users. We introduce a standardised terminology for aggregation pathways specific to ecosystem condition indicators following the SEEA EA standard and provide recommendations for selecting appropriate pathways in various contexts. Our discussion of this topic is aimed at raising general awareness of spatial aggregation issues and to guide indicator developers in choosing and reporting spatial aggregation methods.  
+  In face of the ongoing nature crisis, the international community is setting targets and deciding on actions to combat the current biodiversity loss. For this to be effective they need tools to accurately describe the current situation and to monitor trends in ecosystems over time. Ecosystem condition accounting (ECA) is one such tool that use variables and indicators to describe key ecosystem characteristics, reflecting their condition and deviations from a reference condition. Because the purpose is to inform decisions at relatively high political levels, these ECA metrics are often spatially aggregated to represent larger areas, such as countries. However, spatial aggregation of information has the potential to alter the descriptive and normative interpretations one can make from these metrics. For example, aggregation displacement causes the information held in variables and indicators to diverge when these are aggregated spatially. This process is influenced also by the order of steps involved in normalising and aggregating variables, i.e. the aggregation pathway, and we show that alternative aggregation pathways can produce different ecological interpretations, and even oppsosing temporal trends. Although aggregation displacement and the type of aggregation pathway chosen for the indicator clearly impact both the indicator values and their interpretation, there are no clear guidelines or discussion of these topics in the SEEA EA standard for ecosystem accounting. This paper outlines the consequences of different aggregation pathways, emphasising their impact on the credibility of ECAs, and how these are interpreted by users. We introduce a standardised but flexible reporting schema for aggregation pathways specific to ecosystem condition indicators following the SEEA EA standard and provide recommendations for selecting appropriate pathways in various contexts. Our discussion of this topic is aimed at raising general awareness of spatial aggregation issues and to guide indicator developers in choosing and reporting spatial aggregation methods.  
   
 keywords: 
   - SEEA EA
@@ -74,7 +74,7 @@ library(ftExtra)
 The world is facing a nature crisis of a magnitude that demands urgent political action and international coordination [@ipbes_global_2019].
 Ecosystem accounting has been put forward as a framework for building the knowledge base needed to support these decisions [@bagstad_lessons_2021; @grondard_ecosystem_2021].
 Ecosystem accounts are environmental assessments designed to communicate the status and trends of ecosystem extent and condition at a scale and in a format relevant to decision makers [@edens2022; @comte2022].
-In ecosystem condition accounting (ECA), metrics that describe condition at specific locations are often **aggregated spatially** to produce a single value for a larger area (terms in bold are defined in ecTerms, version 0.1.0; Kolstad et al. [-@ecterms]).
+In ecosystem condition accounting (ECA), metrics that describe condition at specific locations are often **aggregated spatially** to produce a single value for a larger area [@maes2020] (terms in bold are defined in ecTerms, version 0.1.0; Kolstad et al. [-@ecterms]).
 Such knowledge synthesis condenses real-world ecological complexity into information that is accessible and potentially actionable at a political level [@king2024].
 However, the method used for spatial aggregation shapes how a metric should be interpreted, as well as the descriptive properties and normative claims it can support [@allain2018].
 Without a clear understanding of the pitfalls of spatial aggregation, accounts risk introducing unintended and undetected systematic bias into decision making.
@@ -82,8 +82,9 @@ Without a clear understanding of the pitfalls of spatial aggregation, accounts r
 Much has been written about vertical aggregation, i.e. combining indicators into composite indices [e.g. @langhans2014; @oecd_2008], and about the spatial aggregation of relatively unmodified or raw **variables** [e.g. @allain2018].
 By contrast, the special case of spatially aggregating normalised **indicators** in ecosystem condition accounting has received little explicit attention [but see @vanbeurden1999].
 System of Environmental-Economic Accounting — Ecosystem Accounting (SEEA EA) is the most widely used ecosystem accounting framework globally [@comte2022], 
-and although SEEA EA explicitly calls for further research on aggregation strategies [@unitednations2024, §5.95]), its discussion focuses primarily on aggregation functions and weighting schemes. 
-The implications of the order in which spatial aggregation and normalisation are performed remain largely unaddressed.
+and although SEEA EA explicitly calls for further research on aggregation strategies [@unitednations2024, §5.95]), 
+its discussion focuses primarily on aggregation functions and weighting schemes, 
+and the implications of the order in which spatial aggregation and normalisation are performed remain largely unaddressed.
 This paper addresses that gap by explaining and providing guidelines for the spatial aggregation of ecosystem indicators within the SEEA EA, and
 by and proposing a reporting terminology for the sequence of steps involved in spatial aggregation, i.e. the **aggregation pathway**.
 
@@ -102,10 +103,12 @@ Throughout the paper, we use three examples to illustrate the practical conseque
 
 # Reasons for normalising variables {#sec-norm}
 Before going on to discuss why the effect of spatial aggregation depends on whether the metric is a condition variable or an indicator, we need to first deliberate on what indicators are and why we need them.
-Indicators are usually created by **normalising** condition variables. 
-This operation is referred to as re-scaling in SEEA EA [@unitednations2024]), but here we use the term as it is defined in ecTerms version 0.1.0 [@ecterms]. 
+Indicators are usually created by **normalising** condition variables [@keith_2020]. 
+This operation is referred to as rescaling in SEEA EA [@unitednations2024; see also @czúcz]), but here we use the term as it is defined in ecTerms version 0.1.0 [@ecterms]. 
 The mathematical part of this normalisation contains several steps (@fig-term),
 and two or more **reference levels** are needed to convert variables into indicators [@czúcz; @unitednations2024].
+We use the X~i~ notation from Czúcz et al. [-@czúcz, page 19-20]: for any i (where $\textit{0 < i < 100}$), X~i~ denotes a RL that is anchored at the indicator value
+i/100 (e.g., X60 is anchored at 0.6). 
 
 Normalisation of ecosystem condition variables to produce indicators serves at least three purposes.
 Firstly, it gives a normative interpretation of a variable, defining a good and a bad state (and possibly one or more indermediate states), and simultaneously a directionality to determine whether something is getting better or worse over time [@czucz_selection_2021].
@@ -135,7 +138,7 @@ There are several requirements in the SEEA EA that make spatial aggregation nece
 One very important reason is that ECAs are often careted to provide information at at a relatively high administrative level (e.g. nations), and that variables and indicators need to be presented in standardised tables which don't allow for describing a lot of spatial variation.
 A minimum level of aggregation may be decided based on uncertainties in the data: high spatially resolute data may be imprecise at fine scales, leading to false sense of certainty and potential misinterpretation [@lyytimäki2013], but these same data seen over a larger area may be assumed to converge on some true value, making spatially aggregated data better suited for communication to users.
 Spatial aggregation of ecosystem condition metrics may also be used to alleviate issues of spatial auto-correlation and a biased sample.
-If a variable is collected opportunistically, with sampling sizes or sampling effort varying between areas, a step-wise, hierarchical, spatial aggregation via intermediate-sized, homogeneous areas, can be used as a post-stratification method to make a sample more representative [@boyd_2024]. 
+If a variable is collected through preferential sampling [@aubry_impact_2024], a step-wise, hierarchical, spatial aggregation via intermediate-sized, homogeneous areas, can be used as a post-stratification method to make a sample more representative [@boyd_2024]. 
 Variables may also need to be spatially aggregated in order to ensure variables and reference levels are at a commensurable spatial scale before normalisation can occur (**Example 1**).
 Readers are referred to @allain2018 for a more comprehensive review of different reasons for spatially aggregating variables.
 
