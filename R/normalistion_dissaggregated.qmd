@@ -1,0 +1,50 @@
+---
+title: Normalisation dissaggregated into components
+format: html
+---
+
+```{r setup}
+
+library(ecTools)
+library(tidyverse)
+library(patchwork)
+
+```
+
+
+```{r}
+var <- seq(0, 100, by = .2)
+x0 <- 20
+x60 <- 40
+x100 <- 80
+scaled <- ec_normalise(var, x0, x100 = x100, truncation =F)
+scaled_plot <- ec_norm_plot(var, scaled) +
+    scale_x_continuous(breaks = c(20, 80),
+        labels = c("X0", "X100")) +
+        theme(panel.grid.minor = element_blank(),
+        plot.title = element_text(hjust = 0.5))+
+    scale_y_continuous(breaks = c(0, 1), expand = .2) +
+    labs(x = "", title = "Scaled")
+
+trunc <- ec_normalise(var, x0, x100 = x100, truncation =TRUE)
+trunc_plot <- ec_norm_plot(var, trunc) +
+    scale_x_continuous(breaks = c(20, 80),
+        labels = c("X0", "X100")) +
+        theme(panel.grid.minor = element_blank(),
+              plot.title = element_text(hjust = 0.5))+
+    scale_y_continuous(breaks = c(0, 1), expand = .2) +
+    labs(y ="", title = "Scaled and capped")
+
+trans <- ec_normalise(var, x0, x60 = x60, x100 = x100, truncation =TRUE)
+trans_plot <- ec_norm_plot(var, trans) +
+    scale_x_continuous(breaks = c(20, 40, 80),
+        labels = c("X0", "X60", "X100")) +
+        theme(panel.grid.minor = element_blank(),
+        plot.title = element_text(hjust = 0.5))+
+    scale_y_continuous(breaks = c(0, 1), expand = .2) +
+    labs(x = "", y = "", title = "Scaled, capped and warped")
+
+out <- scaled_plot + trunc_plot + trans_plot + plot_annotation(tag_levels = "A", tag_suffix = ")")
+
+ggsave(plot = out, filename = here::here("R/figures/disaggregated.png"), width = 32, height = 12, units ="cm")
+```
