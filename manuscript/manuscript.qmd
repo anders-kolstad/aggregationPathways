@@ -119,11 +119,25 @@ This is because **capping** effectively means that when spatially aggregating an
 **Warping** is defined as "remapping a metric to introduce non-linearity in the relationship between the variable and ecosystem condition" [@ecterms].
 Warping with asymptotes will have a similar effect as capping, e.g. sigmoid transformations.
 It is important to note that this is by design, i.e. that X~100~ is set (or should be set) so that values above this limit (assuming X~100~ \> X~0~) do not represent any further increase in ecosystem condition (for an exception, see **Example 3**).
-Therefore, aggregation of capped indicators summarises the estimated ecosystem condition over an area, and not the variable itself.
+Therefore, aggregation of capped indicators describes the averaged  ecosystem condition over an area, and not the variable itself.
 The flip-side of this is that spatially aggregating the original variable values does not directly summarise information about ecosystem condition for that area.
 
 Thirdly, we normalise in order to standardise the indicator on the same unitless scale, thus improving their comparability and making it possible to perform thematic (i.e. vertical) aggregation and create indices [@jakobsson2021; @pollesch_normalization_2016; @oecd_2008; @unitednations2024 §5.81; @langhans_how_2013].
 This is commonly referred to as *the* reason for normalising variables, not least because it is perhaps the least confusing one for many; nonetheless, as we have shown, it is not the only reason.
+
+# The ecological estimand
+ECAs can have different ecological estimands; that is they can have different target quantities or questions they seek to answer. 
+Consider three different ecological estimands: (1) the average ecosystem condition across an area, (2) the ecosystem condition for a large area considered as a whole, and (3) the spatial distribution of ecosystem condition across an area.
+The first estimand is how we interpret the estimand in an SEEA EA aligned ECA that aggregates indicator values using a central tendency.
+This is different to the second estimand, for which both condition variables and reference levels could be defined at a much coarser spatial scale, taking away the need for aggregation of indicator values.  
+The third estimand is one used by the WFD, which reports on the proportion of water bodies in different condition classes.
+
+This estimand also affect the decision about how to propagate uncertainties from smaller to larger spatial units.
+For the first estimand, the uncertainly should probably reflect the statistical uncertainty for the true value of the central tendency (e.g. standard errors or confidence intervals). 
+For the third estimand, however, the uncertainly could be represented by the variation in the indicator values themselves, i.e. a descriptive uncertainty such as the standard deviation.   
+It is beyond the scope of this paper to discuss the different ways of propagating uncertainties depending on the ecological estimand.
+This is a topic that needs to be addressed in future work.
+
 
 ```{r fig-term}
 #| fig-cap: |
