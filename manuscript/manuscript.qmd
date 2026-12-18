@@ -1,5 +1,5 @@
 ---
-title: On the spatial aggregation of condition metrics for ecosystem accounting
+title: 'Spatial aggregation of ecosystem condition metrics: the importance of aggregation pathways'
 author:
   - name: Anders Lorentzen Kolstad
     email: anders.kolstad@nina.no
@@ -27,7 +27,7 @@ author:
     affiliations:
       - ref: nina
 abstract: |
-  In face of the ongoing nature crisis, the international community is setting targets and deciding on actions to combat the current biodiversity loss. For this to be effective they need tools to accurately describe the current situation and to monitor trends in ecosystems over time. Ecosystem condition accounting (ECA) is one such tool that use variables and indicators to describe key ecosystem characteristics, reflecting their condition and deviations from a reference condition. Because the purpose is to inform decisions at relatively high political levels, these ECA metrics are often spatially aggregated to represent larger areas, such as countries. However, spatial aggregation of information has the potential to alter the descriptive and normative interpretations one can make from these metrics. For example, aggregation displacement causes the information held in variables and indicators to diverge when these are aggregated spatially. This process is influenced also by the order of steps involved in normalising and aggregating variables, i.e. the aggregation pathway. Although aggregation displacement and the type of aggregation pathway chosen for the indicator clearly impact both the indicator values and their interpretation, there are no clear guidelines or deliberation on these topics in the SEEA EA standard for ecosystem accounting. This paper outlines the consequences of different aggregation pathways, emphasising their impact on the credibility of ECAs, and how these are interpreted by users. We introduce a standardised terminology for aggregation pathways specific to ecosystem condition indicators following the SEEA EA standard and provide recommendations for selecting appropriate pathways in various contexts. Our discussion of this topic is aimed at raising general awareness of spatial aggregation issues and to guide indicator developers in choosing and reporting spatial aggregation methods.  
+  In face of the ongoing nature crisis, the international community is setting targets and deciding on actions to combat the current biodiversity loss. For this to be effective they need tools to accurately describe the current situation and to monitor trends in ecosystems over time. Ecosystem condition accounting (ECA) is one such tool that use variables and indicators to describe key ecosystem characteristics, reflecting their condition and deviations from a reference condition. Because the purpose is to inform decisions at relatively high political levels, these ECA metrics are often spatially aggregated to represent larger areas, such as countries. However, spatial aggregation of information has the potential to alter the descriptive and normative interpretations one can make from these metrics. For example, aggregation displacement causes the information held in variables and indicators to diverge when these are aggregated spatially. This process is influenced also by the order of steps involved in normalising and aggregating variables, i.e. the aggregation pathway, and we show that alternative aggregation pathways can produce different ecological interpretations, and even oppsosing temporal trends. Although aggregation displacement and the type of aggregation pathway chosen for the indicator clearly impact both the indicator values and their interpretation, there are no clear guidelines or discussion of these topics in the SEEA EA standard for ecosystem accounting. This paper outlines the consequences of different aggregation pathways, emphasising their impact on the credibility of ECAs, and how these are interpreted by users. We introduce a standardised but flexible reporting schema for aggregation pathways specific to ecosystem condition indicators following the SEEA EA standard and provide recommendations for selecting appropriate pathways in various contexts. Our discussion of this topic is aimed at raising general awareness of spatial aggregation issues and to guide indicator developers in choosing and reporting spatial aggregation methods.  
   
 keywords: 
   - SEEA EA
@@ -71,196 +71,167 @@ library(ftExtra)
 
 # Introduction
 
-The world is facing a nature crisis of a magnitude that requires urgent political decision making and international coordination [@ipbes_global_2019].
-Ecosystem accounting has been fronted as a framework for providing a knowledge base for this [@bagstad_lessons_2021; @grondard_ecosystem_2021].
-Ecosystem accounts are environmental assessments aimed at communicating on the status and trends in the extent and condition of ecosystems at a scale and in a format that is relevant for decision makers [@edens2022; @comte2022].
-For ecosystem condition accounting (ECA) and assessments, this often requires that **metrics** (terms in bold are explained in @tbl-terms) used to describe the condition of ecosystems are **aggregated spatially** to produce a single value for a larger area.
-This represents a type of knowledge synthesis, aimed at condensing the complexity of the real world into something that is relevant to decision makers and potentially actionable at a political level [@king2024].
-However, the way spatial aggregation is done affects how a metric should be interpreted, as well as the descriptive properties and normative claims one can make based on it [@allain2018].
-Without an understanding of the pitfalls during spatial aggregation of information, one risks introducing unintended and undetected systematic bias into the decision making process.
+The world is facing a nature crisis of a magnitude that demands urgent political action and international coordination [@ipbes_global_2019].
+Ecosystem accounting has been put forward as a framework for building the knowledge base needed to support these decisions [@bagstad_lessons_2021; @grondard_ecosystem_2021].
+Ecosystem accounts are environmental assessments designed to communicate the status and trends of ecosystem extent and condition at a scale and in a format relevant to decision makers [@edens2022; @comte2022].
+In ecosystem condition accounting (ECA), metrics that describe condition at specific locations are often **aggregated spatially** to produce a single value for a larger area [@maes2020] (terms in bold are defined in ecTerms, version 0.1.0; Kolstad et al. [-@ecterms]).
+Such knowledge synthesis condenses real-world ecological complexity into information that is accessible and potentially actionable at a political level [@king2024].
+However, the method used for spatial aggregation shapes how a metric should be interpreted, as well as the descriptive properties and normative claims it can support [@allain2018].
+Without a clear understanding of the pitfalls of spatial aggregation, accounts risk introducing unintended and undetected systematic bias into decision making.
 
-Much has been written about **vertical aggregation**, i.e. of indicators into composite **indices** [e.g. @langhans2014; @oecd_2008], as well as on the spatial aggregation of relatively unmodified or raw **variables** [e.g. @allain2018].
-However, there is a lack of explicit deliberation on the special case of spatially aggregating highly modified **indicators** used for ecosystem condition accounting [but see @vanbeurden1999].
-This paper therefore focuses on explaining and providing guidelines for the spatial aggregation of ecosystem indicators in the context of the System of Environmental Economic Accounting - Ecosystem Accounting (SEEA EA) [@unitednations2024] - the most used ecosystem accounting framework in the world [@comte2022].
-There is is a jungle of terms for the topics of indicators and aggregation, which are used inconsistently across scientific fields and different frameworks for ecosystem assessments, and there is a clear need for a standardised terminology, at least with the SEEA EA field of practice.
-This study goes some way towards this by including a list of terms and their definitions in @tbl-terms and by suggesting a new reporting terminology for the different steps in spatial aggregation, i.e. the **aggregation pathway**.
+Much has been written about vertical aggregation, i.e. combining indicators into composite indices [e.g. @langhans2014; @oecd_2008], and about the spatial aggregation of relatively unmodified or raw **variables** [e.g. @allain2018].
+By contrast, the special case of spatially aggregating normalised **indicators** in ecosystem condition accounting has received little explicit attention [but see @vanbeurden1999].
+System of Environmental-Economic Accounting — Ecosystem Accounting (SEEA EA) is the most widely used ecosystem accounting framework globally [@comte2022], 
+and although SEEA EA explicitly calls for further research on aggregation strategies [@unitednations2024, §5.95]), 
+its discussion focuses primarily on aggregation functions and weighting schemes, 
+and the implications of the order in which spatial aggregation and normalisation are performed remain largely unaddressed.
+This paper addresses that gap by explaining and providing guidelines for the spatial aggregation of ecosystem indicators within the SEEA EA, and
+by and proposing a reporting terminology for the sequence of steps involved in spatial aggregation, i.e. the **aggregation pathway**.
 
-SEEA EA includes principles for compiling accounts for ecosystem extent, ecosystem condition, and ecosystem services [@unitednations2024; -@unitednations2022].
-We will focus on the SEEA EA condition accounts in this paper, although spatial aggregation is also a relevant topic for the other parts of the account, and for other types of indicator-based ecosystem assessments.
-In 2026, EU and EEA countries will be required to report ecosystem condition accounts to Eurostat and the European Commission [@legalReporting], and these accounts will have to be spatially aggregated to national levels.
-This underlines the importance of having a robust methodological framework for the spatial aggregation of data and information.
+SEEA EA provides principles for compiling accounts of ecosystem extent, ecosystem condition, and ecosystem services [@unitednations2024; -@unitednations2022].
+Although spatial aggregation is relevant to all SEEA EA accounts and to other indicator-based ecosystem assessments, this paper focuses on SEEA EA ecosystem condition accounts.
+From 2026, EU and EEA countries will be required to report ecosystem condition accounts to Eurostat and the European Commission [@legalReporting], spatially aggregated to the national level.
+This requirement underscores the need for a robust methodological framework for spatially aggregating ecosystem condition data.
 
-This paper is aimed primarily at indicator developers, to provide them with recommendations for how to choose the best aggregation pathway for variables and indicators, and how to report these choices in an accessible and transparent way.
-Indicator developer subjectivity affects indicator interpretation [@allain2018] and thus ultimately the conclusion from ECAs.
-Still, the process of designing indicators and estimating indicator values is often left entirely to them, with little real involvement from indicator users, such as regional and local land managers and policy makers.
-It is therefore important to be aware of the role that indicator developers play in shaping the type of information and the narratives that are presented to decision makers.
-The paper is also aimed at those who either commission or work with communicating the results from ecosystem accounts, 
-for example statistical bureaus or environmental agencies,
-and we give concrete recommendations for these users, 
-espceially concerning how to think about an ecosystem account when there is a mix of both condition variables and conditio indicaytors.
-We use three examples to illustrate some of the effects arising from choosing different aggregation pathways.
+This paper is aimed primarily at indicator developers, raising awareness of the importance of aggregation choices and offering recommendations on how to select an appropriate aggregation pathway for variables and indicators and how to report these choices transparently.
+Subjective decisions made during indicator development shape how indicators are interpreted [@allain2018] and, ultimately, the conclusions drawn from ECAs.
+Yet indicator design and estimation are often left entirely to developers, with little involvement from end users such as local and regional land managers and policy makers.
+Indicator developers must therefore recognise how their methodological choices shape the information and narratives presented to decision makers.
+The paper is also intended for those who commission or communicate ecosystem accounts, such as statistical bureaus and environmental agencies; for these users, we provide concrete recommendations on interpreting accounts that combine both condition variables and condition indicators.
+Throughout the paper, we use three examples to illustrate the practical consequences of choosing different aggregation pathways.
 
-{{< include terms_table.qmd >}}
 
 # Reasons for normalising variables {#sec-norm}
+Before going on to discuss why the effect of spatial aggregation depends on whether the metric is a condition variable or an indicator, we need to first deliberate on what indicators are and why we need them.
+Indicators are usually created by **normalising** condition variables [@keith_2020]. 
+This operation is referred to as rescaling in SEEA EA [@unitednations2024; see also @czúcz]), but here we use the term as it is defined in ecTerms version 0.1.0 [@ecterms]. 
+The mathematical part of this normalisation contains several steps (@fig-term),
+and two or more **reference levels** are needed to convert variables into indicators [@czúcz; @unitednations2024].
+We use the X~i~ notation from Czúcz et al. [-@czúcz, page 19-20]: for any i (where $\textit{0 < i < 100}$), X~i~ denotes a RL that is anchored at the indicator value
+i/100 (e.g., X60 is anchored at 0.6). 
 
-Normalisation of ecosystem condition indicators serves at least three purposes.
+Normalisation of ecosystem condition variables to produce indicators serves at least three purposes.
 Firstly, it gives a normative interpretation of a variable, defining a good and a bad state (and possibly one or more indermediate states), and simultaneously a directionality to determine whether something is getting better or worse over time [@czucz_selection_2021].
 Although some variables may have normative properties (due to decisions about how they are chosen, defined, aggregated or presented [@allain2018]), the **normalisation** of variables into indicators makes them explicitly normative by introducing a clear directional interpretation, where increasing values always refer to an increase in condition in the direction of a **reference condition**.
-The mathematical part of this normalisation contains several steps (@fig-term).
-Two or more **reference levels** are needed to convert variables into indicators.
 
 Secondly, normalisation sets a limit to how much a high variable value in one place can **compensate** for a low value somewhere else, and vice versa [@pedersen2016].
-This is because **truncation** effectively means that when spatially aggregating an indicator, one is always aggregating the negative deviations from the upper reference level X~100~, and ignoring any positive deviations which would otherwise compensate for the negative ones (see **Example 2**).
-**Transformation** with asymptotes have the same effect as truncation, e.g. sigmoid transformations.
+This is because **capping** effectively means that when spatially aggregating an indicator, one is always aggregating the negative deviations from the upper reference level X~100~, and ignoring any positive deviations which would otherwise compensate for the negative ones (see **Example 2**).
+**Warping** is defined as "remapping a metric to introduce non-linearity in the relationship between the variable and ecosystem condition" [@ecterms].
+Warping with asymptotes will have a similar effect as capping, e.g. sigmoid transformations.
 It is important to note that this is by design, i.e. that X~100~ is set (or should be set) so that values above this limit (assuming X~100~ \> X~0~) do not represent any further increase in ecosystem condition (for an exception, see **Example 3**).
-Therefore, aggregation of truncated indicators summarises the estimated ecosystem condition over an area, and not the variable itself.
+Therefore, aggregation of capped indicators describes the averaged  ecosystem condition over an area, and not the variable itself.
 The flip-side of this is that spatially aggregating the original variable values does not directly summarise information about ecosystem condition for that area.
 
-Thirdly, we normalise in order to standardise the indicator on the same unitless scale, thus improving their comparability and making is possible to perform thematic (i.e. vertical) aggregation and create indices [@jakobsson2021; @pollesch_normalization_2016; @oecd_2008; @unitednations2024 §5.81; @langhans_how_2013].
+Thirdly, we normalise in order to standardise the indicator on the same unitless scale, thus improving their comparability and making it possible to perform thematic (i.e. vertical) aggregation and create indices [@jakobsson2021; @pollesch_normalization_2016; @oecd_2008; @unitednations2024 §5.81; @langhans_how_2013].
 This is commonly referred to as *the* reason for normalising variables, not least because it is perhaps the least confusing one for many; nonetheless, as we have shown, it is not the only reason.
+
+# The ecological estimand
+ECAs can have different ecological estimands; that is they can have different target quantities or questions they seek to answer. 
+Consider three different ecological estimands: (1) the average ecosystem condition across an area, (2) the ecosystem condition for a large area considered as a whole, and (3) the spatial distribution of ecosystem condition across an area.
+The first estimand is how we interpret the estimand in an SEEA EA aligned ECA that aggregates indicator values using a central tendency.
+This is different to the second estimand, for which both condition variables and reference levels could be defined at a much coarser spatial scale, taking away the need for aggregation of indicator values.  
+The third estimand is one used by the WFD, which reports on the proportion of water bodies in different condition classes.
+
+This estimand also affect the decision about how to propagate uncertainties from smaller to larger spatial units.
+For the first estimand, the uncertainly should probably reflect the statistical uncertainty for the true value of the central tendency (e.g. standard errors or confidence intervals). 
+For the third estimand, however, the uncertainly could be represented by the variation in the indicator values themselves, i.e. a descriptive uncertainty such as the standard deviation.   
+It is beyond the scope of this paper to discuss the different ways of propagating uncertainties depending on the ecological estimand.
+This is a topic that needs to be addressed in future work.
+
 
 ```{r fig-term}
 #| fig-cap: |
-#|   Examples of how important terms are used in this manuscript. Note that the meaning of the terms may differ from how they are used in other fields, such as mathematics. The variable (1), in original units, has a minimum (V~min~) and a maximum value (V~max~), as well as points anchoring it to the indicator scale (reference levels; X~n~). Scaled variables (2) are scaled based on X~0~ and X~100~. Truncation (3) implies assigning the value of 0 to values below X~0~, and the value 1 to value above X~100~. Transformation (4) introduces non-linearity to the relationship between variable values and indicator values remapping indicator values on the unit interval [0, 1] to new values on the same interval. This reshapes how variable values are expressed through the indicator while preserving the reference bounds. Transformations can be implemented using continuous mathematical functions (e.g., exponential transformations) or piecewise-linear functions, such as this example where we have mapped X~60~ to 0.6 on the indicator scale. Categorisation (5) refers to the creation of discrete bins (here five) where incremental change in uncategorised indicator values within a set of class boundaries is ignored. Although truncation, scaling and categorisation can be seen as types of transformations, we exclude these methods from the definition here. Examples 2-5 are normative (hence the gradient colour scale from red to green) because we assume it has been  declared that one end of the scale represents a good state and the other a poor state. All variables that are treated so that they conform to the definition of indicators in the SEEA EA are said to be normalised. For example, if a truncated variable is assumed to have a linear relationship with the indicator scale, then this variable has been normalised even though it has not been transformed. The term rescale is a synonym to normalise, but we only use the latter to avoid confusion with the specific operation of scaling.
+#|  The normalisation of condition variables into indicators can consist of up to three distinct operations. Scaling (A) implies anchoring X~0~ and X~100~ to values zero and 1 on the indicator scale (y-axis), respectively. If X~100~ < X~0~, scaling implies a reversal of the scale. Capping (B), for indicators specifically, implies assigning the value of 0 to values below X~0~, and the value 1 to value above X~100~. Warping (3) reshape the relationship between variable and indicator values. Transformations can be implemented using continuous mathematical functions (e.g., exponential transformations) or piecewise-linear functions, such as this example where we have mapped X~60~ to 0.6 on the indicator scale. The order of steps A-C can be switched around, depending on the specific case. The termionology follows ecTerms version 0.2.0 (Kolstad et al. 2027). 
 #| echo: false
-knitr::include_graphics("../img/terminologi.png")
+#| out-width: "100%"
+knitr::include_graphics("../R/figures/disaggregated.png")
 ```
 
-# The challenges and rationale for spatial aggregation in ecosystem condition accounting
+# Reason for spatial aggregation in ecosystem condition accounting
 
 Spatial aggregation of data refers to the conversion of fine-resolution data into coarser-resolution data and, depending on both the purpose and the nature of the metric, there can be several reasons for both performing and refraining from spatial aggregation.
-Readers are referred to @allain2018 for a more comprehensive review of different reasons for spatially aggregating variables.
-As we will illustrate below, there are several requirements in the SEEA EA that make spatial aggregation necessary.
-
-Generally, spatial aggregation increases the clarity and accessibility of a metric because it simplifies or compresses the information, sometimes into just a single number (**total aggregation**).
-This may be necessary in some cases of ecosystem accounting when information is required at a relatively high administrative level (e.g. nations) and when variables and indicators need to be presented in standardised tables which don't allow for describing a lot of spatial variation.
-
-Sometimes aggregation of a metric is required for it to actually fit its purpose and become relevant to what it is designed to describe.
-For example, a hypothetical variable "*proportion of total land area above critical nitrogen load",* informed from a spatial map of nitrogen loads, would only make sense if data was aggregated across some defined area.
-The reason and need for aggregation may therefore originate in the original idea for the metric.
-
-Data may also be only **partly aggregated**, or the same metric may be presented at different levels of aggregation [@allain2018].
+There are several requirements in the SEEA EA that make spatial aggregation necessary.
+One very important reason is that ECAs are often careted to provide information at at a relatively high administrative level (e.g. nations), and that variables and indicators need to be presented in standardised tables which don't allow for describing a lot of spatial variation.
 A minimum level of aggregation may be decided based on uncertainties in the data: high spatially resolute data may be imprecise at fine scales, leading to false sense of certainty and potential misinterpretation [@lyytimäki2013], but these same data seen over a larger area may be assumed to converge on some true value, making spatially aggregated data better suited for communication to users.
-Other common arguments for performing spatial aggregation are to ease visualisation and to allow relevant comparisons [@allain2018].
-For example, ecosystem condition metrics can be visualised on a map, but when both the spatial resolution and spatial variation is high, maps become too complex, even unintelligible.
-It is therefore common to partially aggregate the data and provide a coarser map.
-Similarly, one may choose to aggregate such that the spatial resolution matches some meaningful delineation, notably **ecosystem assets** in SEEA EA, which makes it possible to easily compare the ecosystem condition between these areas.
+Spatial aggregation of ecosystem condition metrics may also be used to alleviate issues of spatial auto-correlation and a biased sample.
+If a variable is collected through preferential sampling [@aubry_impact_2024], a step-wise, hierarchical, spatial aggregation via intermediate-sized, homogeneous areas, can be used as a post-stratification method to make a sample more representative [@boyd_2024]. 
+Variables may also need to be spatially aggregated in order to ensure variables and reference levels are at a commensurable spatial scale before normalisation can occur (**Example 1**).
+Readers are referred to @allain2018 for a more comprehensive review of different reasons for spatially aggregating variables.
 
-Spatial aggregation of ecosystem condition metrics may also be applied to alleviate issues of spatial auto-correlation.
-For example, if data is collected opportunistically with sampling sizes or sampling effort varying between areas, then performing partial spatial aggregation to some intermediate-sized, homogeneous areas, will give equal weight or importance to all areas regardless of how many data points are included in each.
-This approach represents a form of **post-stratification** that is also relevant to process data from hierarchical (e.g. blocked) sampling designs.
-
-Spatial aggregation can have several consequences that may or may not be desirable, such as smoothing out spatial variability, which can mask local patterns and trends.
-This _smoothing out_ makes the data and its inherent information less suitable for some use cases, such as depicting spatial variation that can be used to support local land-use planning, for aiding a debate about spatial conflicts, or for identification of high risk areas [@vanbeurden1999].
-
-<!-- ## Matching the scale of variables and reference levels -->
-
-Similar to variables, the reference levels used for normalising variables also have a spatial assignment, which can be different from that of the variable.
-For example, variable values may exist for unique 10 × 10 m grid cells, but the reference levels may be created with a different spatial scale in mind, for example municipalities, or they can be uniform across the entire **ecosystem accounting area** (e.g. a natural zero).
-The bilberry example (**Example 1**) shows that, to ensure variables and reference levels are at a commensurable spatial scale, sometimes variables need to be partly spatially aggregated before they can be normalised.
-
-```{=html}
-<!-- Some indicators are possible to normalise at the measurement scale, 
-i.e. the finest resolution of the raw data.
-Others, however, need to be (pre-) aggregated, 
-for example if the variable is designed to depict a density or a proportion that refers to a spatial unit. 
-Generally, variables that describe "the share of X in Y" 
-(e.g. the proportion of one type of "surface cover" within a larger area) 
-are particularly prone to issues regarding scale dependence of the reference levels.
-If you look at such a variable for a large area, then you can extract some meaningful and precise etimate about the proportion of X in Y, 
-but for increasingly smaller areas the variable become more binary, until you have either only Y or no Y present.
-At this zoom level the reference levels is unlikely to make much sense. 
-This stresses the need to define ecosystem assets that are appropriate in size. -->
-```
 
 ::: callout-note
 **Example 1 -- Bilberry**\
-
 This example is to show what it means that the variable and the reference levels need to be at a commensurable spatial scale before doing the normalisition.\
 
-*Variable*: Ground cover of European blueberry or bilberry (*Vaccinum myrtillus*) recorded in permanent vegetation plots.\
+*Variable*: Ground cover of billberry (*Vaccinum myrtillus*) recorded in permanent vegetation plots.\
 
-*Reference levels*: X~100~ is defined for each ecosystem asset based on an expert elicitation.
-Experts were informed by the distribution of the variable values both within and outside protected areas, and the regional distribution of major forest types.
+*Reference levels*: X~100~ is defined for each county based on an expert elicitation.
+Experts were informed by the distribution of the variable values both within and outside protected areas, and the distribution of major forest types within each county.
 They also used their general knowledge about the effect of forestry and on the general vegetation structure of old-growth forests.
 X~0~ is a natural zero (bilberry completely absent).\
 
 {{< include table_bilberry.qmd >}}
 
-The bilberry indicator exemplifies different spatial resolutions for the variable and for the reference levels (@tbl-bilberry).
+The bilberry indicator exemplifies what happens when there is a mismatch in the spatial support of the variable and the reference levels (@tbl-bilberry).
 The variable is recorded at the scale of vegetation plots.
-The reference level however, is designed with a regional spatial scale in mind, especially because of how it encompasses the known variation in forest types in each ecosystem asset to estimate the mean bilberry coverage under the reference condition.
-Because the normalisation includes a truncation step, normalising the variable at the plot scale (pathway 1; @fig-agg1) does not allow overshooting values in plot 2 to compensate for lower values in plot 1 when spatially aggregating the indicator values.
-When normalising at the plot scale in this case, one is essentially aggregating only the negative deviations from the upper reference level X~100~, and the aggregated indicator value becomes negatively displaced (0.55) relative to when aggregating variable values (0.9).
-Given that X~100~ is defined for the extent of the aggregated area and not for each individual plot, it would make more sense for this indicator to follow pathway 3 (@tbl-pathways) by spatially aggregating the variable from plot scale to ecosystem asset to allow spatial compensation between plots.
-At the scale of ecosystem assets, the variable and the reference levels are at a commensurable scale, and the variable can be normalised and potentially aggregated further.
+The reference level however, is designed with a county level scale in mind, especially because of how it encompasses the known variation in forest types in each county to estimate the mean bilberry coverage under the reference condition.
+Because the normalisation includes a capping step, normalising the variable at the plot scale (pathway 1; @fig-agg1) does not allow overshooting values in plot 2 to compensate for lower values in plot 1 when spatially aggregating the indicator values.
+When normalising at the plot scale in this case, one is essentially aggregating only the negative deviations from the upper reference level X~100~, and the aggregated indicator value becomes negatively displaced (0.55) relative to when aggregating variable values (0.95).
+Given that X~100~ is defined for the extent of the aggregated area and not for each individual plot, it would make more sense for this indicator to follow pathway 3 (@tbl-pathways) by spatially aggregating the variable from plot scale to counties to allow spatial compensation between plots.
+At the scale of counties, the variable and the reference levels are at a commensurable scale, and the variable can be normalised and potentially aggregated further.
 :::
 
-# Spatial prediction: fitting data to ecosystem assets
+# Spatial prediction and inference
 
-In SEEA EA, information about ecosystem condition is made spatially explicit by assigning variable or indicator values to ecosystem assets.
-This process requires some spatial manipulations of data, or scale changes [@ewert2011].
-The type of manipulation depends on the spatial resolution of the underlying data, as well as the size and configuration of the ecosystem assets.
-To elaborate on this issue we first make a distinction between two main types of data: spatially exhaustive data and sparse (i.e. spatially discontinuous) data.
+In SEEA EA, information about ecosystem condition is made spatially explicit by assigning variable or indicator values to areas.
+The metric is ideally assigned to ecosystem assets, i.e. relatively homogeneous and contiguous ecosystem patches,
+but may sometimes assigned to larger geographic areas (even entire EAAs), especially is there is no detailed ecosystem map available. 
+In any case, one needs to make some spatial inference about these areas.
+If the underlying  data is spatially exhaustive (i.e. wall-to-wall data), such as many remote sensing products, 
+a typical approach is to intersect it with a map of the areas one wants 
+to obtain values for, and then calculate some central tendency from within those areas.
+Many central tendencies (e.g. arithmetic mean, geometric mean, median) or other aggregation functions (e.g.sum, maximum, minimum) are available [@unitednations2024 §5.54].
+If the data originates from some sampling schema, then there will be a lot of area inside the EAA for which we have no direct information,
+and spatial inference can be done using either design-based [e.g. @horvitz1952] or via model-based approaches [@brus2021], both of which are valid under SEEA EA.
+When using a sample to infer about a characteristic of its population, 
+it is important to know whether you have a probability sample, or if not, if sampling probabilities can be estimated, 
+as this will help guide you to an appropriate method of inference that accounts for potential unrepresentativeness in the sample.
+It's is beyond the scope of this paper to review these options, but readers are referred to Boyd et al. [-@boyd_2024] for more information. 
+ 
+Note that also spatially exhaustive data may be pre-aggregted to some degree.
+Demographic information, for example, is usually made available at the scale of administrative units, rather than at the level of individuals.
+Even raster images will have contain aggregated information for each raster grid cell.
+Therefore, regardless of starting point (exhaustive or non-exhaustive datasets), there are inherrent or deliberate aggregation steps involved.
+These steps may affect the results via aspects related to the ecological fallacy, 
+for example if a central tendency is extracted for an area, then this will hamper the detection of true maximum or minimum values inside that area, 
+and hence the ability to detect areas of high risk (very degraded areas, for example) [@vanbeurden1999].
+The size and internal composition of areal units that the information is aggregated to will also affect the results via the modifiable area unit problem (MAUP) [@openshaw1984].
+Ecologically motivated areal units, rather than political or administrative units, will likely make more sense if the metric represents an ecological characteristic [@alexandridis_2010]. 
+Precise documentation and justification for the choice of areal units and mode of spatial inference will make it easier to judge 
+if MAUP or the ecological fallacy could be affecting a given metric in an unintended way.
 
-Spatially exhaustive, or wall-to-wall data, include remote sensing products, but also some pre-aggregated datasets. 
-For example, a lot of demographic information is made available at the scale of administrative units, rather than at the level of individuals (which would be very ineffective and also problematic in terms of protecting sensitive information).
-Pre-aggregation may also be more subtle.
-Consider, as an example, data from LiDAR (Light Detection And Ranging).
-The raw data is a point cloud, yet the most commonly available datasets are rasters, such as surface or canopy models, i.e. wall-to-wall generalisations of the point cloud.
-Also data such as satellite images, or maps derived from such, have some inherent pre-aggregation where values are averaged for each raster cell.
-Often there is little indicator developers can do to affect this pre-aggregation step, but it is important to be aware of it in light of the **ecological fallacy**.
-This issue will, for example, hamper the detection of true maximum or minimum values, since these extremes are already smoothed out in the pre-aggregation step [@vanbeurden1999].
-This will clearly affect the suitability of such data for identifying areas of high risk (very degraded areas, for example).
-Similar problems can also occur in subsequent aggregation steps of the indicator calculation workflow, and it is important to ensure that the spatial aggregation function used does not have any unintentional effects on the meaning of the metric.
-
-Sparse data refers to datasets where variable values are assigned to singular points or isolated small areas.
-In these cases, there will be a lot of area inside each ecosystem asset for which we have no direct information, and some ecosystem assets may have no data at all.
-Spatial prediction can be used to assign variable or indicator values to all areas (as is required in the SEEA EA framework).
-Both **design-based** and **model-based** approaches are valid under SEEA EA. Model-based approaches (e.g. interpolation) generally make variables easier to aggregate spatially since the spatial structure of the variables will already be accounted for via the prediction process.
-For example, if using interpolation to create local predictions for a variable across an ecosystem asset, then a simple systematic sampling of the field of values across the ecosystem asset will be valid, and give representative grounds for statistical inference [@brus2021].
-However, transparency, validity and simplicity are all very desirable properties from ECAs, which favours a design-based approach that makes no modeling assumptions [@brus2021].
-From here on, we will focus on design-based approaches.
-
-For design-based approaches, one can assign values to areas via simple aggregation functions used on data values that fall within a given ecosystem asset.
-Many aggregation functions are available, such as sum, worst-rule, different percentiles, arithmetic, geometric, or harmonic means [@unitednations2024 §5.54].
-In addition, non-parametric techniques also exist, such as Monte Carlo resampling [@metode2026], and can be used to possibly obtain better descriptions of the uncertainty in the estimates.
-If the inclusion probabilities are known, or they can be estimated, then the Horvitz-Thomson estimator for the sum or the mean (and variance) of a spatial sample is appropriate and useful, especially when the data originated from a stratified sample [@horvitz1952].
-Depending on the random process used to select the sampling points we may need to account for the spatial structure (spatial autocorrelation) of the data when doing this aggregation.
-This can be addressed in several ways, such as model-assisted approaches [@brus2021], e.g. using regression models [@brus2000].
-
-Spatial non-independence can also be controlled for in some way by adding an intermediate aggregation step via homogeneous areas (domains), ecosystem assets or some smaller basal spatial units.
-In our experience, the choice of which area units to use when doing this step-wise aggregation is often not reflected much upon.
-In some cases the areal units are even decided politically, for example to administrative units, with little ecological justification for this choice.
-However, this decision clearly affects the results of the spatial aggregation via a well-described (but often forgotten?) issue referred to as the **modifiable area unit problem (MAUP)** [@openshaw1984; @alexandridis_2010].
-The MAUP can lead to inconsistencies between repeated or nested ECAs, leading to confusion and mistrust.
-This is unfortunate, as it is important for decision makers to see that the information they are basing their decision on is robust and insensitive to aggregation methods [@vanbeurden1999].
-One option to reduce this discrepancy and arbitrariness is to use ecologically motivated areal units in the step-wise aggregation such as homogeneous ecosystem areas [@vallecillo2022] or homogeneous impact areas [@kolstad_making_2024].
 
 # Aggregation displacement and spatial compensation {#sec-agg}
 
 Jensen's inequality is a mathematical theorem which describes why when taking the average of two variables, each of which have attribute values (e.g. indicator values) associated with them via some non-linear function, then the attribute of the average variable value differs from the average of the attributes of the original variables [@ruel_jensens_1999].
-@rastetter1992 referred to this as aggregation error and used it to describe some of the dangers associated with **upscaling** in the sense of using precise fine-scale information to explain or predict large scale phenomena.
-In ECA, the aggregation of both variables and indicators is common practice and raises this issue of aggregation error when variables have nonlinear relationships to the normalised indicators [@rastetter1992], which they typically do.
+@rastetter1992 referred to this as aggregation error and used it to describe some of the dangers associated with upscaling, in the sense of using precise fine-scale information to explain or predict large scale phenomena.
+In ECA, the aggregation of both variables and indicators via a central tendency is common practice and raises this issue of aggregation error when variables have nonlinear relationships to the normalised indicators [@rastetter1992], which they typically do.
 However, in our case, the difference between variables and indicators is an intentional one, and we therefore choose to refer to what is essentially the same mathematical effect with the less derogatory term **aggregation displacement**.
 The direction of the aggregation displacement depends on the predominant shape of the normalisation function (@fig-agg1), and the absolute size of the displacement depends on both the degree of non-linearity, as well as the variation in the variable (@fig-agg2).
 
 Spatial aggregation leads to a divergence in the type of information held in variables and in their associated indicators, to a point where they become qualitatively very different (**Examples 2 and 3**).
-Aggregated indicators reflect the average ecosystem condition, where areas in very good or very poor condition have limited ability to compensate for opposite extreme values elsewhere.
-The spatially aggregated variable on the other hand, may reflect something like a sum of individuals, an average of a population, or some other aspect where values above and below the reference levels are able to compensate for each other.
+Aggregated indicators reflect the average ecosystem condition, whereas spatially aggregated variables on the other hand, may reflect something like a sum of individuals, an average of a population, or some other aspect where values above and below the reference levels are able to compensate for each other.
 The information held by the indicator is also different from that of the variable since additional ecological knowledge can be introduced via the reference levels.
 
-In the statistical standard and recommended guidelines for ecosystem accounts [@unitednations2024; -@unitednations2022], there is no mention of aggregation displacement, and there seems to be little awareness in general of its meaning and the ramification of choosing different spatial aggregation pathways for variables.
+In SEEA EA [@unitednations2024; -@unitednations2022] there is no mention of aggregation displacement, and there seems to be little awareness about this issue in the ecosystem accounting community, either.
 Indicators and variables are sometimes presented side-by-side in ecosystem condition assessments or accounts.
 This is also recommended practice following the SEEA EA [@unitednations2024, ch. 5.3.4].
-This practice in unproblematic in the (rare) case where an indicator is obtained by a strictly linear normalisation of the variable, but it cannot be recommended when the normalisation involves truncation (**Example 2**) and/or transformation (**Example 3**).
-
+This practice in unproblematic in the (rare) case where an indicator is obtained by a strictly linear normalisation of the variable, but it cannot be recommended when the normalisation involves capping (**Example 2**) and/or warping (**Example 3**).
 
 ```{r fig-agg1}
 #| echo: false
 #| fig-cap: |
-#|  When normalisation functions are non-linear, indicator values (y-axis) differ depending on whether they are calculated from the mean of the variable values ($\bar{V}$), which gives the value $\bar{i}$, or if they are aggregated as the mean if the indicator values (yielding $\hat{i}$; blue horisontal line). The difference between $\bar{i}$ and $\hat{i}$ is referred to in this paper as aggregation displacement. If the form of the function is predominantly decelerating, as in pane A near the upper truncation at $X_{100}$, then $\bar{i}<\hat{i}$. If the form of the function is predominantly accelerating, as in pane B due to the piece-wise linear transformation around the $X_{60}$ value, then $\bar{i}>\hat{i}$. $V_1$ and $V_2$ are variable values, and $f(x_1)$ and $f(x_2)$ are their corresponding indicator values. The solid coloured line represents the normalisation function f(V). Modified from Rastsetter (1991).
+#|  When normalisation functions are non-linear, indicator values (y-axis) differ depending on whether they are calculated from the mean of the variable values ($\bar{V}$), which gives the value $\bar{i}$, or if they are aggregated as the mean if the indicator values (yielding $\hat{i}$; blue horisontal line). The difference between $\bar{i}$ and $\hat{i}$ is referred to in this paper as aggregation displacement. If the form of the function is predominantly decelerating, as in pane A near the upper capping at $X_{100}$, then $\bar{i}<\hat{i}$. If the form of the function is predominantly accelerating, as in pane B due to the piece-wise linear transformation around the $X_{60}$ value, then $\bar{i}>\hat{i}$. $V_1$ and $V_2$ are variable values, and $f(x_1)$ and $f(x_2)$ are their corresponding indicator values. The solid coloured line represents the normalisation function f(V). Modified from Rastsetter (1992).
 #| out-width: 600
 knitr::include_graphics("../img/aggregation_bias_refactored_v2.PNG")
 ```
@@ -268,7 +239,7 @@ knitr::include_graphics("../img/aggregation_bias_refactored_v2.PNG")
 ```{r fig-agg2}
 #| echo: false
 #| fig-cap: |
-#|  The amount of aggregation displacement increases with increasing variation in variable. Panes A-C use the same decelerating circular arc transformation, and the variable (x-axis) is a random draw draw of 200 numbers with mean set to 10, and the standard devetaions set to either 1, 2 or 4 (real numbers vary due to the random draw). With little variation in the variable values (pane A), the normalisation function locally approximates a linear function, and the aggregation displacement becomes very small, i.e. the mean indicator value (blue horisontal line) is approximately equal to the indicator value of the mean variable value (dotted line). As variation increases (panes B and C), the non-linearity of the function becomes more apparent, and aggregation displacement increases. 
+#|  The amount of aggregation displacement increases with increasing variation in variable. Panes A-C use the same decelerating circular arc transformation, and the variable (x-axis) is a random draw draw of 200 numbers with mean set to 10, and the standard deviation set to either 1, 2 or 4 (real numbers vary due to the random draw). With little variation in the variable values (pane A), the normalisation function locally approximates a linear function, and the aggregation displacement becomes very small, i.e. the mean indicator value (blue horisontal line) is approximately equal to the indicator value of the mean variable value (dotted line). As variation increases (panes B and C), the non-linearity of the function becomes more apparent, and aggregation displacement increases. 
 #| out-width: 600
 knitr::include_graphics("../R/figures/jensen_inequality_circular.png")
 ```
@@ -289,15 +260,16 @@ X~0~ = no wolves.
 
 {{< include table_wolves.qmd >}}
 
-When species-based indicators are aggregated to the EAA level, it is common for the general public to interpret this value (0.5) as the status for this species, for example the conservation status.
-However, for the EAA seen overall, the population size is actually equal to the expected population size in the reference condition.
+When species-based indicators are aggregated to the regional level, it is common for the general public to interpret this value (0.5) as the status for this species, for example the conservation status.
+However, for the region seen overall, the population size is actually equal to the expected population size in the reference condition (25).
 Instead, the spatially aggregated indicator value describes the ecosystem condition for the different *areas* in terms of wolf under-abundance.
-Then we see that the first ecosystem asset has more wolves than we would expect under the reference condition, whereas the other two have less.
-Because variable values above X~100~ are truncated, the high wolf numbers in EA 1 does not compensate for the low indicator value in assets two and three, and hence the mean indicator value is less than the sum of the variable values divided by the sum of the X~100~values.
-But the high wolf numbers in asset 1 *does compensate* when looking at the aggregated variable value.
+Then we see that area 1 has more wolves than we would expect under the reference condition, whereas the other two have less.
+Because the indicator has capped values above X~100~, the high wolf numbers in area 1 does not compensate for the low indicator value in areas 2 and 3, and hence the mean indicator value is less than the sum of the variable values divided by the sum of the X~100~values.
+But the high wolf number in area 1 *does compensate* when looking at the aggregated variable value.
+Note also that even with scaling only (i.e. no capping or warping), the regional mean variable (0.83) differs from the ratio between the regional sums for the variable and the reference abundance (25/25 = 1). 
+This aggregation displacement is due to the spatially variable reference level which makes the ratio for the variable and the reference level to scale non-linearly. 
 :::
 
-<!-- It is sometimes worth going back to the variable, and see if it can be defined differently to avoid this kind of confusion. Wolf numbers could in this example be converted to wolf density. -->
 
 As we have seen, aggregation displacement causes a divergence in the type of information made available through the spatial aggregation of variables versus indicators.
 In addition, unavoidable aggregation displacement (for good and bad) will also affect the indicator values and the inferences that can be drawn from these.
@@ -316,46 +288,45 @@ X~0~ = natural zero (no species present).
 X~20~, X~40~, and X~60~ = intercalibrated threshold values, based on dose–response curves.\
 
 The Water Framework Directive (WFD) indicators use aggregation pathway 5 (@tbl-pathways), 
-with truncation, scaling, and transformation, in that order.
+with capping, scaling, and warping, in that order.
 The value obtained after the first two steps is called an EQR (ecological quality ratio), 
 and the value obtained after the third step is called nEQR 
-(normalised EQR, and true indicator values *sensu* SEEA EA; @van_de_bund_ecological_2007).
-Spatial aggregation, the way that we use the term here, is not done for the WFD.
-Instead, the aggregated reporting metric is the proportion of water bodies in each of the five condition categories 
+(normalised EQR, and true indicator values *sensu* SEEA EA; @van_de_bund_ecological_2007; @czúcz).
+The aggregated reporting metric is the proportion of water bodies in each of the five condition categories 
 ("bad", "poor", "moderate", "good", "high"), 
 separated by the non-terminal reference levels. \
 
 When WFD data is put into use in other contexts, however, aggregation becomes important, 
-and it is crucial that aggregation is done after the (scaling and) transformation step, 
-because the transformation (using a stepwise-linear function) adds ecological meaning to the data.
+and it is crucial that aggregation is done after the (scaling and) warping step, 
+because the warping (using a stepwise-linear function) adds ecological meaning to the data.
 As the example in @fig-aspt shows, 
-the ecologically meaningful interpretation is that the EAA has "poor" condition at time 1, improving to "moderate" condition at time 2.
-When aggregation is erroneously done before transformation, however, 
+the ecologically meaningful interpretation is that the EAA has "poor" condition at time 1, improving to *moderate* condition at time 2.
+When aggregation is erroneously done before warping, however, 
 the same measurements suggest that condition is "bad" and deteriorating.
 This illustrates that an ecosystem condition indicator account cannot be derived directly from an ecosystem condition variable account in conjunction with reference levels, 
 as suggested by SEEA EA (@unitednations2024: 5.76 and table 5.3).
-The reason in the case of ASPT is that the transformation function is non-linear,
+The reason in the case of ASPT is that the warping function is non-linear,
 and aggregation displacement therefore occurs in the spatial aggregation of variables and indicators.
 Reference levels are the same throughout the entire EAA, and variation in reference levels is thus not part of the problem here. \
 
-![Different aggregation pathways can result in different indicator values, exemplified by the ASPT indicator from the WFD. Two ecosystem assets (Rivers A and B) are measured at two points in time. Regular font numbers are EQR values; boldface numbers are nEQR values (indicator values *sensu* SEEA EA). When EQR values are first aggregated and then transformed ("transf."), ASPT incorrectly indicates a deteriorating and "bad" condition. When EQR values are first transformed and then aggregated, ASPT correctly indicates an improvement from "poor" to "moderate" condition. ](images/ASPT.jpg){#fig-aspt}
+![Different aggregation pathways can result in different indicator values, exemplified by the ASPT indicator from the WFD. Two ecosystem assets (Rivers A and B) are measured at two points in time. Regular font numbers are EQR values; boldface numbers are nEQR values (indicator values *sensu* SEEA EA). When EQR values are first aggregated and then warped ("transf."), ASPT incorrectly indicates a deteriorating and "bad" condition. When EQR values are first warped and then aggregated, ASPT correctly indicates an improvement from "poor" to "moderate" condition. ](images/ASPT.jpg){#fig-aspt}
 
 
-Another issue that can be illustrated with ASPT (or other WFD indicators) is the effect of truncation.
-Aggregation pathway 5 uses truncation as the first step. 
+Another issue that can be illustrated with ASPT (or other WFD indicators) is the effect of capping.
+Aggregation pathway 5 uses capping as the first step. 
 When WFD data is used in ecosystem condition accounting, however, 
-truncation needs to be the final step, 
+capping needs to be the final step, 
 applied only after aggregation. 
 This is because X~100~ is defined as the median of variable values measured in reference water bodies. 
 In other words, half of the values measured in reference water bodies is expected to be above X~100~. 
-When truncation is done as the first step, 
+When capping is done as the first step, 
 the average indicator value of reference water bodies will be around 0.95, 
 i.e. it would be prevented from actually reaching 1.0. 
 Overshooting values therefore need to be preserved until after aggregation (spatial compensation),
-and only after aggregation should overshooting values be truncated to 1.0. \
+and only after aggregation should overshooting values be capped to 1.0. \
 
 Likewise, in the case where model-based extrapolation of a WFD indicator is used, 
-it is important to postpone truncation until after the modelling and extrapolation. 
+it is important to postpone capping until after the modelling and extrapolation. 
 Otherwise the distribution of the extrapolated values may be severely distorted, 
 at least if many of the original measurements are in or close to the X~100~ value. 
 :::
@@ -364,13 +335,15 @@ at least if many of the original measurements are in or close to the X~100~ valu
 
 # Aggregation pathways {#sec-pathways}
 
-We introduce the term aggregation pathway to describe the order of the steps used to go from a variable at the measurement scale, to a spatially aggregated metric, usually an indicator, that describes the ecosystem condition for a larger area.
+The aggregation pathway describes the order of the steps used to go from a variable at the measurement scale, to a spatially aggregated metric, usually an indicator, that describes the ecosystem condition for a larger area.
 In @tbl-pathways we show some aggregation pathways that we have come across, and some that we see as potential new pathways.
 The examples are non-exhaustive, and serve mainly as illustrations.
+The operations in @tbl-pathways are defined in @ecterms.
+The idea is that one can put these defined terms in a chronological order, and include it in the documentation for a condition metric. 
 We go on to describe how the aggregation pathways can formally, and succinctly, be described using the names of these operations.
 The choice about which pathway to use is not trivial, and we want to highlight some of the issues that could arise from having an *ad hoc* approach to these considerations.
 
-Pathway 1 involves early normalisation using the perhaps most common order of the three steps: scaling, truncating and transforming.
+Pathway 1 involves early normalisation using the perhaps most common order of the three steps: scaling, capping and warping.
 The three steps may be done simultaneously or in sequence.
 Finally, the indicator is spatially aggregated.
 
@@ -385,13 +358,13 @@ This is the pathway commonly used for variable accounts in the SEE EA. For this,
 
 Pathway 5 is a common pathway in the WFD, which does not practice spatial aggregation of indicator values.
 Instead one reports the proportion of water bodies in each condition class (spatial statistics).
-Pathway 6 is a suggested pathway for handling WFD indicator in ECAs (see **Example 3**), where truncation is postponed until after the spatial aggregation in order to allow overshooting values to compensate for low indicator values elsewhere (what we refer to as compensation), and  in order to correctly handle indicators that are calculated using non-linear transformation functions..
+Pathway 6 is a suggested pathway for handling WFD indicator in ECAs (see **Example 3**), where capping is postponed until after the spatial aggregation in order to allow overshooting values to compensate for low indicator values elsewhere (what we refer to as compensation), and  in order to correctly handle indicators that are calculated using non-linear warping functions..
 
-Pathway 7 describes an alternative to pathway 1 for a model-assisted aggregation pathway, where the original sample is the result of a defined sampling strategy, but where a model is used to project (extrapolate or interpolate, depending on the case) values to other spatial points or locations that were not sampled.
+Pathway 7 describes an alternative to pathway 1 for a model-based aggregation pathway, where a model is used to project (extrapolate or interpolate, depending on the case) values to other spatial points or locations that were not sampled.
 The resulting map (field of values) is then normalised, (re)sampled (which could imply taking all the discrete population units (e.g. all rivers), and finally aggregated.
 
 Pathways 8 and 9 describe alternative ways to create indices at different spatial scales, either by performing the spatial aggregation on the indices (i.e. after thematic aggregation; pathway 8) or on the indicators (i.e. before thematic aggregation; pathway 9).
-If all indicators making up an index are spatially aggregated using the same weights, typically the extent of the spatial units, then the aggregation operations will be commutative and it will not matter if you aggregate vertically then horizontally, or the other way around (@tbl-pathways; Pathway 8 and 9, respectively) [@unitednations2024].
+All things equal, if all indicators making up an index are spatially aggregated using the same weights, typically the extent of the spatial units, then the aggregation operations will be commutative and it will not matter if you aggregate vertically then horizontally, or the other way around (@tbl-pathways; Pathway 8 and 9, respectively) [@unitednations2024].
 However, indicators are not always valid for the entire ecosystem type that the account is made over.
 They can, for example, pertain to only certain habitats or nature types within the ecosystem type, in which case one might want to use different weights when spatially aggregating the indicator that reflect the extent of only the relevant habitat or nature types, and not of the entire ecosystem.
 This can be achieved using pathway 9. 
@@ -400,7 +373,7 @@ This can be achieved using pathway 9.
 
 ```{r tbl-pathways}
 #| tbl-cap: |
-#|   Table showing  a selection of nine possible pathways for the spatial aggregation of variables in ecosystem condition accounting. Normalisation refers to the steps that make a variable conform to the definition of an indicator in SEEA EA, which may include some, but not necessarily all, of the steps scale, truncate and transform. The pathway description uses the standardised shorthand aggregation pathway terminology, where trunc. = truncation, trans. = transformation, sp. agg. = spatial aggregation, proj. = project (extrapolation or interpolation), sample = sub-sampling from a larger dataset, th. agg. = thematic aggregation.
+#|   Table showing  a selection of nine possible pathways for the spatial aggregation of variables in ecosystem condition accounting. Normalisation refers to the steps that make a variable conform to the definition of an indicator in SEEA EA, which may include some, but not necessarily all, of the steps scaling, capping and warping. capp. = capping, sp. agg. = spatial aggregation, proj. = project (extrapolation or interpolation), sample = sub-sampling from a larger dataset, th. agg. = thematic aggregation.
 #| out-width: 600
 #| echo: false
 knitr::include_graphics("../img/aggregationPathways.png")
@@ -412,37 +385,34 @@ Based on the above discussion and examples, we here summarise five recommendatio
 
 ### 1. Report the aggregation pathway, using standardised terminology {.unnumbered}
 
-ECAs should be accompanied by detailed indicator documentation where a precise description of the steps in the aggregation process is presented.
-Verbose descriptions can be supplemented or replaced by a standardised short-hand notation that we present in the following. 
-We suggest using the terms as described in @fig-term, @tbl-terms and elsewhere in the paper: scale, truncate (abbreviated to *trunc.*), transform (*trans.*), spatial aggregation (*sp. agg.*), thematic aggregation (*th. agg.*), and spatial statistics (*sp. stat.*).
-These terms can be abbreviated as shown in the parentheses, and placed together into a single string, where operations performed simultaneously are enclosed in square brackets.
-For example, pathway 1 in @tbl-pathways can be annotated as $scale - trunc. - trans. - sp. agg.$
-If the three normalisation steps are performed simultaneously this can be written as $[scale - trunc. - trans.] - sp. agg.$
+ECAs should be accompanied by detailed indicator documentation where a precise description of the steps in the aggregation process is presented, i.e. the aggregation pathway.
+The terms used to describe the operations in the aggregation pathway should be clearly defined. 
+This paper uses ecTerms version 0.1.0 [@ecterms] for definitions. 
+Abbreviations of the terms are used to create a more short-hand notation.
+Pathway 1 in @tbl-pathways can be written as $scale - cap - warp - sp. agg.$
 If there are more aggregation steps, then the spatial level at each step should be included in the description, e.g. for pathway 3: $sp. agg. (municipalities) - scale - sp. agg. (country)$.
-"Municipality" and "country" could here be included as footnotes.
-The method for spatial aggregation could included in parentheses in a similar manner, i.e. $\textit{sp. agg. (area-weighted arithmetic mean)}$, are displosed elsewhere in the documentation.  
+"Municipality" and "country" could alternative be included as footnotes.
+The method for spatial aggregation could be included in parentheses in a similar manner, i.e. $\textit{sp. agg. (area-weighted arithmetic mean)}$. 
 The description of indicator pathways can be made even easier by referencing specific aggregation pathways by number, as we have done in this paper using @tbl-pathways in this paper.
-Methods used to change either the cover or the extent of the indicator data (see @tbl-terms) can also be included in the shorthand notation scheme.
-The three operations we conceive as possible options are extrapolation (*extr.*), interpolation (*inter.*), and (sub)sampling.
-We use the term spatial projection (projection or *proj.* for short) to encompass both extra- and interpolation.
-Thus, pathway 7 in @tbl-pathways can be written as $proj. - norm. - sample - sp.agg.$.
-The type of model used for the spatial projection can be added as a footnote.
+Methods for spatial projection can also be included in the notation scheme (pathway 7 in @tbl-pathways), 
+with the type of model used for the spatial projection can be added as a footnote.
 
 Besides making the indicator workflow itself more transparent and reproducible, we believe this recommendation would help raise the general awareness about aggregation displacement in ecosystem accounting, both among users and developers.
 It will make the interpretation of ECAs less prone to misunderstanding and misuse, as well as making troubleshooting easier, for example when trying to identify the reason why two ECAs produce dissimilar indicator values from the same underlying data.
 
-### 2. Normalise variables early, but at the scale where the reference levels are relevant {.unnumbered}
+### 2. Aim to normalise variables early, but always at the scale where the reference levels are relevant {.unnumbered}
 
 Normalising variables early in the aggregation pathway means that you are aggregating normative measures of condition, which is generally what you want in ECAs (@sec-norm, **Example 3**).
-But just like variables and indicators, reference levels also have a spatial resolution, and they should only be used to normalise variables that are at a scale which is relevant to the way the reference levels are defined, i.e. they are at a commensurable scale (**Example 1**).
+But just like variables and indicators, reference levels also have a spatial support, and they should only be used to normalise variables when the spatial support of the variable is commensurable with the reference support (**Example 1**).
+This also implies that when setting reference levels, one should be specific about the spatial scala at which it is meaningful and valid.
 
 ### 3. Use a similar aggregation approach for all indicators in the same assessment {.unnumbered}
 
 It may be premature, or not even possible, to prescribe an aggregation pathway to be used for all ECAs, or even a type of aggregation pathway to be used given the data at hand.
-However, internal consistency within assessments should be possible, and this can make it easier to communicate and interpret the information conveyed through the indicator values.
-This can be achieved by for example always scaling early (see recommendation number 2 above) and using the same aggregation levels (same spatial units) and same approach to step-wise aggregation across levels, for all indicators.
+However, one can strive for internal consistency within assessments, and this can make it easier to communicate and interpret the information conveyed through the indicator values.
+This can be achieved by for example scaling early (see recommendation number 2 above) and using the same aggregation levels (same spatial units) and same approach to step-wise aggregation across levels, for all indicators.
 
-### 4. Use unique indicator IDs , also for indicators that are similar, but use different aggregation pathways {.unnumbered}
+### 4. Use unique indicator IDs, also for indicators that are similar, but use different aggregation pathways {.unnumbered}
 
 Indicators (and variables) often exist in multiple versions, varying slightly in the raw data or in the methods or aggregation pathway used to produce the data or the metrics.
 Yet different versions are often referred to by the same common name, for example in nested or repeated ECAs.
@@ -454,25 +424,19 @@ On ecRxiv, indicator documentation follows a structured approach to both reporti
 Each indicator version is given its own ID and its own fact sheet with a persistent URL, so that ECAs that use these indicators can unequivocally cite specific indicator versions, and how they looked at a given point in time.
 ecRxiv also includes standardised metadata reporting schemes with fields for ecosystem type (IUCN GET; @keith_iucn_2020) and aggregation pathways (see recommendation number 1 above).
 
-### 5. Do not aggregate indices, unless you know all aggregation operations are commutative {.unnumbered}
 
-When spatially aggregating indices (@tbl-pathways; pathway 8) you loose the ability to give different weights to different indicators.
-If indicators use different and uniquely tailored weighting schemes, 
-then applying a common weighting scheme for their index overrules this. 
-We therefore recommend caution, and to default to the solution of spatially aggregating indicators separately, 
-and then re-calculating indices when needed (@tbl-pathways; Pathway 9).
-This will ensure that nested accounts will be comparable, i.e. that they will present the same index values independent of which spatial units the indices first are calculated for.
-
-
-### 6. Do not present variables and their respective indicators as alternative evidence {.unnumbered}
+### 5. Do not present aggregated variables as alternative evidence {.unnumbered}
 
 Aggregation displacement causes a divergence in the type of information held in ecosystem condition variables versus ecosystem condition indicators, and spatially aggregated indicators should not be interpreted as normalised versions of aggregated variables.
-Therefore, aggregated variables and the associated aggregated indicators cannot act as alternative evidence or interpretations for the ecosystem condition.
+Therefore, a condition variable and its related indicator cannot act as alternative evidence or interpretations for the ecosystem condition.
 While this may initially seem like a democratic and transparent approach to reporting, this practice places a significant burden on both the end user and the indicator developer.
 Misunderstandings and misuse can ensue, for example by taking the variable value and assigning it the same interpretation as the indicator value.
 At the very least, the developer must clarify to the user how the two metrics may have diverged during spatial aggregation and normalisation, complicating the comparison of their respective information.
 Generally, because of the normalisation process, indicators are more aligned with the purpose of ECA with describing ecosystem condition in normative terms, than variables are.
 Although variable accounts are allowed under the SEEA EA framework, and are indeed a central feature, we believe they should be seen as interim accounts for metrics that cannot be, or have not yet been, normalised.
+This is not to say that condition variables don't have value.
+Indeed, an aggregated condition variable can be more useful than its corresponding indicator
+for certain policy questions, but we argue that for assessing ecosystem condition, they are less suited. 
 From the above, we can derive three sub-recommendations: (a) Never mix indicators and variables in the same account or in the same table; (b) Only report ecosystem condition variables if the corresponding indicators are unavailable; (c) Always prefer to report ecosystem condition indicators if they are available. 
 
 # Conclusion
@@ -481,8 +445,7 @@ clarified several misconscptions about this process.
 We have showed that identical raw data, when spatially aggregated through different pathways, can yield fundamentally different types of information about ecosystem condition. 
 The recommendations offered here are intended to help researchers 
 design ecosystem condition metrics that better align 
-with the type of information they aim to communicate from the data, 
-while also improving transparency through the use of a standardised terminology.
+with the type of information they aim to communicate from the data.
 With a clearer understanding of the challenges inherent to spatial generalisation,
 we hope that future ecosystem condition accounts will be more internally consistent, more comparable among each other, have a higher level of reproducibility, and be less susceptible to unintended mathematical artefacts.   
 
